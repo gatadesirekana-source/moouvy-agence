@@ -54,13 +54,13 @@
   /* Vert officiel WhatsApp */
   --color-whatsapp-hover: #1EBE5D;
 
-  /* Typographie : Poppins */
+  /* Typographie : Poppins (graisses allégées pour un rendu plus fin et moderne) */
   --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
-  --font-weight-extrabold: 800;
+  --font-weight-medium: 400;
+  --font-weight-semibold: 500;
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
 
   /* Rayons de bordure (Boutons en pilule) */
   --radius-pill: 9999px;
@@ -145,6 +145,11 @@ button {
   cursor: pointer;
 }
 
+strong,
+b {
+  font-weight: 600;
+}
+
 /* Conteneur fluide centré */
 .container {
   width: 100%;
@@ -209,7 +214,7 @@ h4 {
   justify-content: center;
   gap: 10px;
   font-family: var(--font-family);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.9375rem;
   text-transform: none;
   letter-spacing: normal;
@@ -252,7 +257,7 @@ h4 {
 .btn-header {
   padding: 10px 22px;
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: none;
 }
 
@@ -378,7 +383,7 @@ h4 {
   background: var(--color-primary);
   color: #111827;
   font-family: var(--font-family);
-  font-weight: var(--font-weight-extrabold);
+  font-weight: 700;
   font-size: 1.15rem;
   letter-spacing: 0.04em;
   padding: 6px 18px;
@@ -396,7 +401,7 @@ h4 {
 
 .logo-text-after {
   font-family: var(--font-family);
-  font-weight: var(--font-weight-extrabold);
+  font-weight: 700;
   font-size: 1.15rem;
   letter-spacing: 0.05em;
   color: #111827;
@@ -2226,7 +2231,7 @@ h4 {
   position: absolute;
   left: 6px;
   color: var(--color-primary);
-  font-weight: bold;
+  font-weight: 600;
 }
 
 .faq-answer-inner ol {
@@ -2244,7 +2249,7 @@ h4 {
   position: absolute;
   left: 4px;
   color: var(--color-primary);
-  font-weight: bold;
+  font-weight: 600;
 }
 
 /* --------------------------------------------------------------------------
