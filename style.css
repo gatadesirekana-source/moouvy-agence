@@ -209,7 +209,7 @@ h4 {
   justify-content: center;
   gap: 10px;
   font-family: var(--font-family);
-  font-weight: 500;
+  font-weight: 700;
   font-size: 0.9375rem;
   text-transform: none;
   letter-spacing: normal;
@@ -252,7 +252,7 @@ h4 {
 .btn-header {
   padding: 10px 22px;
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 700;
   text-transform: none;
 }
 
@@ -1728,8 +1728,8 @@ h4 {
 }
 
 .author-avatar {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   background-color: var(--color-night-blue);
   color: var(--color-white);
@@ -1738,7 +1738,17 @@ h4 {
   justify-content: center;
   font-weight: var(--font-weight-bold);
   font-size: 0.9375rem;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 4px 12px rgba(56, 216, 216, 0.25);
+  overflow: hidden;
+  border: 2px solid var(--color-primary);
+  flex-shrink: 0;
+}
+
+.author-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 
@@ -3057,5 +3067,162 @@ h4 {
   .hero-title {
     font-size: 2.25rem;
     max-width: 900px;
+  }
+}
+/* ================================================================= */
+/* SECTION PARTENAIRES & ENTREPRISES ACCOMPAGNÉES (LOGOS ANIMÉS)     */
+/* ================================================================= */
+.section-partners {
+  background-color: #F8FAFC;
+  padding: 64px 0 72px;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.partners-marquee-shell {
+  position: relative;
+  width: 100%;
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: hidden;
+}
+
+.partners-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 110px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.partners-fade-left {
+  left: 0;
+  background: linear-gradient(90deg, #F8FAFC 0%, rgba(248, 250, 252, 0) 100%);
+}
+
+.partners-fade-right {
+  right: 0;
+  background: linear-gradient(270deg, #F8FAFC 0%, rgba(248, 250, 252, 0) 100%);
+}
+
+.partners-marquee-row {
+  width: 100%;
+  overflow: hidden;
+  padding: 16px 0;
+}
+
+.partners-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* Glissement très, très lent de gauche à droite */
+.partners-row-1 .partners-marquee-track {
+  animation: partnersScrollLTR 95s linear infinite;
+}
+
+.partners-row-2 .partners-marquee-track {
+  animation: partnersScrollLTR 120s linear infinite;
+  animation-delay: -45s;
+}
+
+.partners-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding-right: 32px;
+  flex-shrink: 0;
+}
+
+.partner-logo-tile {
+  width: 136px;
+  height: 92px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  will-change: transform;
+  /* Flottement très lent de haut vers le bas */
+  animation: partnersFloatVertical 14s ease-in-out infinite;
+}
+
+.partner-logo-tile:hover {
+  border-color: #38D8D8;
+  box-shadow: 0 10px 26px rgba(56, 216, 216, 0.2);
+}
+
+.partner-brand-svg {
+  width: 52px;
+  height: 52px;
+  transition: transform 0.35s ease;
+}
+
+.partner-logo-tile:hover .partner-brand-svg {
+  transform: scale(1.08);
+}
+
+/* Décalages doux pour créer une onde lente de haut vers le bas */
+.partner-logo-tile.float-d1 { animation-delay: 0s; }
+.partner-logo-tile.float-d2 { animation-delay: -2.4s; }
+.partner-logo-tile.float-d3 { animation-delay: -4.8s; }
+.partner-logo-tile.float-d4 { animation-delay: -7.2s; }
+.partner-logo-tile.float-d5 { animation-delay: -9.6s; }
+.partner-logo-tile.float-d6 { animation-delay: -12s; }
+
+@keyframes partnersScrollLTR {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes partnersFloatVertical {
+  0%, 100% {
+    transform: translate3d(0, -10px, 0);
+  }
+  50% {
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+@media (max-width: 640px) {
+  .partners-fade {
+    width: 48px;
+  }
+
+  .partners-marquee-group {
+    gap: 20px;
+    padding-right: 20px;
+  }
+
+  .partner-logo-tile {
+    width: 108px;
+    height: 76px;
+    border-radius: 14px;
+  }
+
+  .partner-brand-svg {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partners-row-1 .partners-marquee-track,
+  .partners-row-2 .partners-marquee-track,
+  .partner-logo-tile {
+    animation: none;
   }
 }
