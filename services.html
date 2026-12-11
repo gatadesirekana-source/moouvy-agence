@@ -1163,6 +1163,18 @@
       margin-bottom: 8px;
     }
 
+    .tf-company-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .tf-field-optional {
+      font-weight: 400;
+      color: #64748B;
+      font-size: 0.85rem;
+    }
+
     .tf-choice-card {
       display: flex;
       align-items: center;
@@ -1805,24 +1817,99 @@
             </div>
 
             <!-- ======================================================= -->
-            <!-- ÉCRAN 2 : Quelle est votre entreprise ? (Champs écrits) -->
+            <!-- ÉCRAN 2 : Quelle est votre entreprise ?                 -->
             <!-- ======================================================= -->
             <div class="tf-screen" id="tf-screen-2" style="display: none;">
               <div class="tf-screen-header">
-                <span class="tf-screen-num">2 →</span>
                 <h2 class="tf-question-title">Quelle est votre entreprise ?</h2>
               </div>
-              <p class="tf-question-subtitle">Dites-nous en plus sur votre activité pour nous permettre de cibler notre accompagnement.</p>
+              <p class="tf-question-subtitle">Quelques informations pour mieux vous connaître.</p>
 
-              <div class="tf-inputs-group">
+              <div class="tf-company-fields">
+                <!-- 1. Nom de votre entreprise ou activité -->
                 <div class="form-group">
-                  <label class="tf-field-label" for="tf-business-name">Nom de votre entreprise <span class="required">*</span></label>
-                  <input type="text" id="tf-business-name" class="form-input tf-input-lg" placeholder="Ex : Ivoire Délices, Agence Horizon...">
+                  <label class="tf-field-label" for="tf-nom-entreprise">Nom de votre entreprise ou activité <span class="required">*</span></label>
+                  <input type="text" id="tf-nom-entreprise" class="form-input tf-input-lg" placeholder="Boutique Amina" aria-required="true" oninput="handleEntrepriseInputs()">
                 </div>
 
-                <div class="form-group" style="margin-top: 20px;">
-                  <label class="tf-field-label" for="tf-business-desc">En quelques mots, ce que fait votre entreprise</label>
-                  <textarea id="tf-business-desc" class="form-textarea" rows="4" placeholder="Ex : Nous vendons des produits cosmétiques naturels et proposons des prestations en institut..."></textarea>
+                <!-- 2. Ville et pays -->
+                <div class="form-group">
+                  <label class="tf-field-label" for="tf-ville-pays">Ville et pays <span class="required">*</span></label>
+                  <input type="text" id="tf-ville-pays" class="form-input tf-input-lg" placeholder="Ex : Abidjan, Côte d'Ivoire" aria-required="true" oninput="handleEntrepriseInputs()">
+                </div>
+
+                <!-- 3. Depuis quand existe-t-elle ? -->
+                <div class="form-group">
+                  <span class="tf-field-label" id="tf-anciennete-label">Depuis quand existe-t-elle ? <span class="required">*</span></span>
+                  <div class="tf-options-grid-2" id="tf-anciennete-options" role="radiogroup" aria-labelledby="tf-anciennete-label">
+                    <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectAnciennete(this, 'Pas encore lancée, c\'est un projet')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAnciennete(this, 'Pas encore lancée, c\'est un projet');}">
+                      <div class="tf-choice-content">
+                        <span class="tf-choice-title">Pas encore lancée, c'est un projet</span>
+                      </div>
+                      <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                    </div>
+
+                    <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectAnciennete(this, 'Moins d\'un an')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAnciennete(this, 'Moins d\'un an');}">
+                      <div class="tf-choice-content">
+                        <span class="tf-choice-title">Moins d'un an</span>
+                      </div>
+                      <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                    </div>
+
+                    <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectAnciennete(this, '1 à 3 ans')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAnciennete(this, '1 à 3 ans');}">
+                      <div class="tf-choice-content">
+                        <span class="tf-choice-title">1 à 3 ans</span>
+                      </div>
+                      <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                    </div>
+
+                    <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectAnciennete(this, 'Plus de 3 ans')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAnciennete(this, 'Plus de 3 ans');}">
+                      <div class="tf-choice-content">
+                        <span class="tf-choice-title">Plus de 3 ans</span>
+                      </div>
+                      <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4. Combien de personnes y travaillent ? -->
+                <div class="form-group">
+                  <span class="tf-field-label" id="tf-taille-label">Combien de personnes y travaillent ? <span class="required">*</span></span>
+                  <div class="tf-options-grid-2" id="tf-taille-options" role="radiogroup" aria-labelledby="tf-taille-label">
+                    <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectTailleEquipe(this, 'Je travaille seul(e)')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTailleEquipe(this, 'Je travaille seul(e)');}">
+                      <div class="tf-choice-content">
+                        <span class="tf-choice-title">Je travaille seul(e)</span>
+                      </div>
+                      <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                    </div>
+
+                    <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectTailleEquipe(this, '2 à 5 personnes')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTailleEquipe(this, '2 à 5 personnes');}">
+                      <div class="tf-choice-content">
+                        <span class="tf-choice-title">2 à 5 personnes</span>
+                      </div>
+                      <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                    </div>
+
+                    <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectTailleEquipe(this, '6 à 20 personnes')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTailleEquipe(this, '6 à 20 personnes');}">
+                      <div class="tf-choice-content">
+                        <span class="tf-choice-title">6 à 20 personnes</span>
+                      </div>
+                      <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                    </div>
+
+                    <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectTailleEquipe(this, 'Plus de 20 personnes')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTailleEquipe(this, 'Plus de 20 personnes');}">
+                      <div class="tf-choice-content">
+                        <span class="tf-choice-title">Plus de 20 personnes</span>
+                      </div>
+                      <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 5. Lien de votre site ou de votre page (facultatif) -->
+                <div class="form-group">
+                  <label class="tf-field-label" for="tf-lien-present">Lien de votre site ou de votre page <span class="tf-field-optional">(facultatif)</span></label>
+                  <input type="text" id="tf-lien-present" class="form-input tf-input-lg" placeholder="Ex : https://boutiqueamina.com ou lien Facebook / Instagram" oninput="handleEntrepriseInputs()">
                 </div>
               </div>
 
@@ -1830,7 +1917,7 @@
                 <button type="button" class="btn-subtle-slim" onclick="prevTfScreen(2)">
                   ← Retour
                 </button>
-                <button type="button" class="btn-submit-slim" onclick="nextTfScreen(2)">
+                <button type="button" class="btn-submit-slim" id="tf-q2-continue-btn" onclick="nextTfScreen(2)" disabled>
                   <span>Continuer</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </button>
@@ -3029,6 +3116,73 @@
     let domaine_activite = null;
     window.domaine_activite = domaine_activite;
 
+    // Variables dédiées à l'étape "Quelle est votre entreprise ?"
+    let nom_entreprise = '';
+    let ville_pays = '';
+    let anciennete = '';
+    let taille_equipe = '';
+    let lien_present = '';
+    window.nom_entreprise = nom_entreprise;
+    window.ville_pays = ville_pays;
+    window.anciennete = anciennete;
+    window.taille_equipe = taille_equipe;
+    window.lien_present = lien_present;
+
+    function isEntrepriseStepValid() {
+      return Boolean(
+        nom_entreprise.trim() &&
+        ville_pays.trim() &&
+        anciennete &&
+        taille_equipe
+      );
+    }
+
+    function updateEntrepriseContinueState() {
+      const continueBtn = document.getElementById('tf-q2-continue-btn');
+      if (!continueBtn) return;
+      continueBtn.disabled = !isEntrepriseStepValid();
+    }
+
+    function handleEntrepriseInputs() {
+      nom_entreprise = document.getElementById('tf-nom-entreprise')?.value.trim() || '';
+      ville_pays = document.getElementById('tf-ville-pays')?.value.trim() || '';
+      lien_present = document.getElementById('tf-lien-present')?.value.trim() || '';
+      window.nom_entreprise = nom_entreprise;
+      window.ville_pays = ville_pays;
+      window.lien_present = lien_present;
+      updateEntrepriseContinueState();
+    }
+
+    function selectAnciennete(element, valeur) {
+      const group = document.getElementById('tf-anciennete-options');
+      if (group) {
+        group.querySelectorAll('.tf-choice-card').forEach(card => {
+          card.classList.remove('is-selected');
+          card.setAttribute('aria-checked', 'false');
+        });
+      }
+      element.classList.add('is-selected');
+      element.setAttribute('aria-checked', 'true');
+      anciennete = valeur;
+      window.anciennete = anciennete;
+      updateEntrepriseContinueState();
+    }
+
+    function selectTailleEquipe(element, valeur) {
+      const group = document.getElementById('tf-taille-options');
+      if (group) {
+        group.querySelectorAll('.tf-choice-card').forEach(card => {
+          card.classList.remove('is-selected');
+          card.setAttribute('aria-checked', 'false');
+        });
+      }
+      element.classList.add('is-selected');
+      element.setAttribute('aria-checked', 'true');
+      taille_equipe = valeur;
+      window.taille_equipe = taille_equipe;
+      updateEntrepriseContinueState();
+    }
+
     // Typeform Quiz selections pour la digitalisation
     const tfSelections = {
       'tf-q1': '',
@@ -3139,6 +3293,8 @@
 
       if (num === 1) {
         updateDomaineContinueState();
+      } else if (num === 2) {
+        updateEntrepriseContinueState();
       }
 
       updateTopBackButton('digitaliser');
@@ -3161,10 +3317,13 @@
         }
       }
       if (fromScreen === 2) {
-        const bizName = document.getElementById('tf-business-name')?.value.trim();
-        if (!bizName) {
-          alert("Veuillez renseigner le nom de votre entreprise pour continuer.");
-          document.getElementById('tf-business-name')?.focus();
+        handleEntrepriseInputs();
+        if (!isEntrepriseStepValid()) {
+          if (!nom_entreprise) {
+            document.getElementById('tf-nom-entreprise')?.focus();
+          } else if (!ville_pays) {
+            document.getElementById('tf-ville-pays')?.focus();
+          }
           return;
         }
       }
@@ -3703,8 +3862,7 @@
       const name = document.getElementById('tf-client-name')?.value.trim();
       const whatsapp = document.getElementById('tf-client-whatsapp')?.value.trim();
       const email = document.getElementById('tf-client-email')?.value.trim();
-      const bizName = document.getElementById('tf-business-name')?.value.trim();
-      const bizDesc = document.getElementById('tf-business-desc')?.value.trim();
+      handleEntrepriseInputs();
       const freeText = document.getElementById('tf-free-text')?.value.trim();
 
       if (!name || !whatsapp) {
@@ -3772,10 +3930,17 @@
 `;
       msg += `• *Domaine :* ${q1}
 `;
-      if (bizName) msg += `• *Nom entreprise :* ${bizName}
+      if (nom_entreprise) msg += `• *Nom de l'entreprise :* ${nom_entreprise}
 `;
-      if (bizDesc) msg += `• *Activité en bref :* ${bizDesc}
-
+      if (ville_pays) msg += `• *Ville et pays :* ${ville_pays}
+`;
+      if (anciennete) msg += `• *Ancienneté :* ${anciennete}
+`;
+      if (taille_equipe) msg += `• *Taille de l'équipe :* ${taille_equipe}
+`;
+      if (lien_present) msg += `• *Site ou page :* ${lien_present}
+`;
+      msg += `
 `;
 
       msg += `🎯 *OBJECTIFS & BESOINS :*
