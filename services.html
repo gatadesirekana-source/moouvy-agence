@@ -1175,6 +1175,300 @@
       font-size: 0.85rem;
     }
 
+    .tf-choice-card.tf-choice-card-detailed {
+      align-items: flex-start;
+      padding: 15px 16px;
+      height: 100%;
+    }
+
+    .tf-choice-card.tf-choice-card-detailed .tf-choice-title {
+      font-weight: 600;
+      color: #0F172A;
+    }
+
+    .tf-choice-card.is-limit-disabled {
+      opacity: 0.45;
+      background-color: #F8FAFC;
+      border-color: #E2E8F0;
+      cursor: not-allowed;
+      filter: grayscale(0.45);
+      box-shadow: none !important;
+      transform: none !important;
+    }
+
+    .tf-choice-card.is-limit-disabled:hover {
+      border-color: #E2E8F0;
+      background-color: #F8FAFC;
+      transform: none;
+    }
+
+    /* Phrase d'empathie discrète sous les choix */
+    .tf-empathy-note {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(56, 216, 216, 0.1) 0%, rgba(248, 250, 252, 0.9) 100%);
+      border-left: 3px solid var(--color-primary);
+      color: #334155;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      animation: fadeInSoft 0.25s ease;
+    }
+
+    .tf-empathy-note.is-visible {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .tf-empathy-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--color-primary-dark);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    /* Champ numérique avec unité FCFA à côté */
+    .tf-currency-input-wrap {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .tf-currency-input-wrap .form-input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tf-currency-unit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      border-radius: 10px;
+      background-color: #0F172A;
+      color: var(--color-primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .tf-optional-box {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px dashed #E2E8F0;
+    }
+
+    /* Compteur de caractères discret (Étape 9) */
+    .tf-char-counter {
+      text-align: right;
+      font-size: 0.78rem;
+      color: #64748B;
+      margin-top: 6px;
+    }
+
+    .tf-char-counter.is-near-limit {
+      color: #D97706;
+    }
+
+    /* Sélecteur indicatif pays + champ WhatsApp (Étape 10) */
+    .tf-phone-group {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .tf-country-select {
+      width: 155px;
+      flex-shrink: 0;
+      padding: 12px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--color-border);
+      background-color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.875rem;
+      color: var(--color-night-blue);
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tf-country-select:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(56, 216, 216, 0.22);
+    }
+
+    .tf-phone-group .form-input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    @media (max-width: 480px) {
+      .tf-phone-group {
+        flex-direction: column;
+      }
+
+      .tf-country-select {
+        width: 100%;
+      }
+    }
+
+    .tf-field-hint {
+      font-size: 0.8rem;
+      color: #64748B;
+      margin-top: 6px;
+    }
+
+    .tf-field-error {
+      display: none;
+      font-size: 0.8rem;
+      color: #DC2626;
+      margin-top: 6px;
+    }
+
+    .tf-field-error.is-visible {
+      display: block;
+    }
+
+    .form-input.is-invalid {
+      border-color: #DC2626 !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+    }
+
+    /* Grille 3 colonnes ordinateur / 1 colonne téléphone (Étape 10) */
+    .tf-options-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .tf-options-grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .tf-privacy-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #64748B;
+      margin-top: 14px;
+      line-height: 1.45;
+    }
+
+    .tf-submit-error-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #B91C1C;
+      font-size: 0.875rem;
+      text-align: center;
+    }
+
+    .tf-submit-error-banner.is-visible {
+      display: block;
+    }
+
+    /* Indicateur de chargement dans le bouton d'envoi */
+    .tf-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(15, 23, 42, 0.25);
+      border-top-color: #0F172A;
+      border-radius: 50%;
+      display: inline-block;
+      animation: tfSpin 0.7s linear infinite;
+    }
+
+    @keyframes tfSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Page de confirmation dédiée au parcours Digitalisation */
+    .tf-confirmation-pane {
+      display: none;
+      max-width: 640px;
+      margin: 20px auto 0 auto;
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: 22px;
+      padding: 44px 32px;
+      text-align: center;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.06);
+      animation: fadeInSoft 0.3s ease;
+    }
+
+    .tf-confirmation-pane.is-active {
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .tf-confirmation-pane {
+        padding: 32px 20px;
+        border-radius: 16px;
+      }
+    }
+
+    .tf-confirmation-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .tf-btn-whatsapp-cta {
+      background-color: #25D366;
+      color: #FFFFFF;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.32);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tf-btn-whatsapp-cta:hover {
+      background-color: #1EBE5D;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.42);
+      color: #FFFFFF;
+    }
+
+    .tf-btn-home-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-border);
+      background: transparent;
+      color: #475569;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .tf-btn-home-outline:hover {
+      background-color: #F8FAFC;
+      border-color: #CBD5E1;
+      color: #0F172A;
+    }
+
     .tf-choice-card {
       display: flex;
       align-items: center;
@@ -1699,7 +1993,7 @@
             <span>Nous avons des questions à vous poser. Ça prendra moins d'une minute.</span>
           </div>
 
-          <form id="form-digitaliser" onsubmit="handleDigitaliserSubmit(event)">
+          <form id="form-digitaliser" onsubmit="handleDigitaliserSubmit(event)" novalidate>
             
             <!-- ======================================================= -->
             <!-- ÉCRAN 1 : Domaine d'activité (Un seul choix)            -->
@@ -1925,62 +2219,89 @@
             </div>
 
             <!-- ======================================================= -->
-            <!-- ÉCRAN 3 : Pourquoi voulez-vous digitaliser ? (Multi)    -->
+            <!-- ÉCRAN 3 : Pourquoi voulez-vous digitaliser ? (Max 3)    -->
             <!-- ======================================================= -->
             <div class="tf-screen" id="tf-screen-3" style="display: none;">
               <div class="tf-screen-header">
-                <span class="tf-screen-num">3 →</span>
                 <h2 class="tf-question-title">Pourquoi voulez-vous digitaliser votre entreprise ?</h2>
               </div>
-              <p class="tf-question-subtitle">Plusieurs choix possibles — cochez toutes les options qui s'appliquent.</p>
+              <p class="tf-question-subtitle">Choisissez ce qui vous ressemble le plus (jusqu'à 3 réponses).</p>
 
-              <div class="tf-options-list">
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q3', 'Être visible sur Internet')">
+              <div class="tf-options-grid-2" id="tf-q3-options" role="group" aria-label="Pourquoi voulez-vous digitaliser votre entreprise ?">
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleRaisonDigitalisation(this, 'A', 'On ne me trouve pas')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleRaisonDigitalisation(this, 'A', 'On ne me trouve pas');}">
                   <span class="tf-key-badge">A</span>
-                  <span class="tf-choice-text">Être visible sur Internet</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">On ne me trouve pas</span>
+                    <span class="tf-choice-examples">je veux être visible sur Internet</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q3', 'Vendre sur Internet')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleRaisonDigitalisation(this, 'B', 'Je ne vends que sur place')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleRaisonDigitalisation(this, 'B', 'Je ne vends que sur place');}">
                   <span class="tf-key-badge">B</span>
-                  <span class="tf-choice-text">Vendre sur Internet</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Je ne vends que sur place</span>
+                    <span class="tf-choice-examples">je veux vendre en ligne</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q3', 'Avoir plus de clients')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleRaisonDigitalisation(this, 'C', 'Je manque de clients')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleRaisonDigitalisation(this, 'C', 'Je manque de clients');}">
                   <span class="tf-key-badge">C</span>
-                  <span class="tf-choice-text">Avoir plus de clients</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Je manque de clients</span>
+                    <span class="tf-choice-examples">je veux en attirer davantage</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q3', 'Gagner du temps (automatiser)')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleRaisonDigitalisation(this, 'D', 'Je perds trop de temps')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleRaisonDigitalisation(this, 'D', 'Je perds trop de temps');}">
                   <span class="tf-key-badge">D</span>
-                  <span class="tf-choice-text">Gagner du temps (automatiser)</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Je perds trop de temps</span>
+                    <span class="tf-choice-examples">je veux automatiser mes tâches répétitives</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q3', 'Avoir une image plus professionnelle')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleRaisonDigitalisation(this, 'E', 'Mon image n\'est pas assez professionnelle')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleRaisonDigitalisation(this, 'E', 'Mon image n\'est pas assez professionnelle');}">
                   <span class="tf-key-badge">E</span>
-                  <span class="tf-choice-text">Avoir une image plus professionnelle</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Mon image n'est pas assez professionnelle</span>
+                    <span class="tf-choice-examples">je veux inspirer confiance</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q3', 'Mieux gérer mes clients, commandes et stocks')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleRaisonDigitalisation(this, 'F', 'Je m\'y perds')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleRaisonDigitalisation(this, 'F', 'Je m\'y perds');}">
                   <span class="tf-key-badge">F</span>
-                  <span class="tf-choice-text">Mieux gérer mes clients, commandes et stocks</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Je m'y perds</span>
+                    <span class="tf-choice-examples">je veux mieux suivre mes clients, mes commandes et mon stock</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q3', 'Autre')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed is-full-span" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleRaisonDigitalisation(this, 'G', 'Autre')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleRaisonDigitalisation(this, 'G', 'Autre');}">
                   <span class="tf-key-badge">G</span>
-                  <span class="tf-choice-text">Autre</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Autre</span>
+                    <span class="tf-choice-examples">je précise mon besoin</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
               </div>
 
-              <div class="tf-other-field" id="tf-q3-other-wrap" style="display: none;">
-                <input type="text" id="tf-q3-other-val" class="form-input tf-input-other" placeholder="Précisez votre objectif...">
+              <div class="tf-other-field tf-other-field-box" id="tf-q3-other-wrap" style="display: none;">
+                <label class="tf-other-field-label" for="tf-q3-other-val">Décrivez votre besoin en quelques lignes <span class="required">*</span></label>
+                <textarea id="tf-q3-other-val" class="form-textarea" rows="3" placeholder="Décrivez votre besoin en quelques lignes" oninput="handleRaisonsOtherInput()"></textarea>
               </div>
 
               <div class="tf-actions-bar">
                 <button type="button" class="btn-subtle-slim" onclick="prevTfScreen(3)">
                   ← Retour
                 </button>
-                <button type="button" class="btn-submit-slim" onclick="nextTfScreen(3)">
+                <button type="button" class="btn-submit-slim" id="tf-q3-continue-btn" onclick="nextTfScreen(3)" disabled>
                   <span>Continuer</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </button>
@@ -1992,53 +2313,76 @@
             <!-- ======================================================= -->
             <div class="tf-screen" id="tf-screen-4" style="display: none;">
               <div class="tf-screen-header">
-                <span class="tf-screen-num">4 →</span>
                 <h2 class="tf-question-title">Quelle est votre présence en ligne aujourd'hui ?</h2>
               </div>
-              <p class="tf-question-subtitle">Sélectionnez une seule option qui décrit votre situation actuelle.</p>
+              <p class="tf-question-subtitle">Choisissez la situation qui vous correspond le mieux.</p>
 
-              <div class="tf-options-list">
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q4', 'Aucune')">
+              <div class="tf-options-grid-2" id="tf-q4-options" role="radiogroup" aria-label="Quelle est votre présence en ligne aujourd'hui ?">
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="radio" aria-checked="false" tabindex="0" onclick="selectPresenceEnLigne(this, 'A', 'Je n\'existe pas encore en ligne')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPresenceEnLigne(this, 'A', 'Je n\'existe pas encore en ligne');}">
                   <span class="tf-key-badge">A</span>
-                  <span class="tf-choice-text">Aucune</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Je n'existe pas encore en ligne</span>
+                    <span class="tf-choice-examples">aucun site, aucune page</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q4', 'Seulement WhatsApp ou une page Facebook')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="radio" aria-checked="false" tabindex="0" onclick="selectPresenceEnLigne(this, 'B', 'Je suis sur WhatsApp ou Facebook seulement')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPresenceEnLigne(this, 'B', 'Je suis sur WhatsApp ou Facebook seulement');}">
                   <span class="tf-key-badge">B</span>
-                  <span class="tf-choice-text">Seulement WhatsApp ou une page Facebook</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Je suis sur WhatsApp ou Facebook seulement</span>
+                    <span class="tf-choice-examples">je n'ai pas de vraie vitrine</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q4', 'Réseaux sociaux actifs, mais pas de site')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="radio" aria-checked="false" tabindex="0" onclick="selectPresenceEnLigne(this, 'C', 'Je publie sur les réseaux sociaux')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPresenceEnLigne(this, 'C', 'Je publie sur les réseaux sociaux');}">
                   <span class="tf-key-badge">C</span>
-                  <span class="tf-choice-text">Réseaux sociaux actifs, mais pas de site</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Je publie sur les réseaux sociaux</span>
+                    <span class="tf-choice-examples">mais je n'ai pas de site, donc je dépends d'eux</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q4', 'J\'ai un site')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="radio" aria-checked="false" tabindex="0" onclick="selectPresenceEnLigne(this, 'D', 'J\'ai un site')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPresenceEnLigne(this, 'D', 'J\'ai un site');}">
                   <span class="tf-key-badge">D</span>
-                  <span class="tf-choice-text">J'ai un site</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">J'ai un site</span>
+                    <span class="tf-choice-examples">mais il ne m'apporte pas assez de clients, ou il est dépassé</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q4', 'J\'ai plusieurs outils, mais mal exploités')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="radio" aria-checked="false" tabindex="0" onclick="selectPresenceEnLigne(this, 'E', 'J\'ai plusieurs outils')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPresenceEnLigne(this, 'E', 'J\'ai plusieurs outils');}">
                   <span class="tf-key-badge">E</span>
-                  <span class="tf-choice-text">J'ai plusieurs outils, mais mal exploités</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">J'ai plusieurs outils</span>
+                    <span class="tf-choice-examples">mais ils ne sont pas connectés et je les exploite mal</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q4', 'Autre')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="radio" aria-checked="false" tabindex="0" onclick="selectPresenceEnLigne(this, 'F', 'Autre')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPresenceEnLigne(this, 'F', 'Autre');}">
                   <span class="tf-key-badge">F</span>
-                  <span class="tf-choice-text">Autre</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Autre</span>
+                    <span class="tf-choice-examples">je décris ma situation</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
               </div>
 
-              <div class="tf-other-field" id="tf-q4-other-wrap" style="display: none;">
-                <input type="text" id="tf-q4-other-val" class="form-input tf-input-other" placeholder="Précisez votre situation en ligne...">
+              <div class="tf-other-field tf-other-field-box" id="tf-q4-other-wrap" style="display: none;">
+                <label class="tf-other-field-label" for="tf-q4-other-val">Décrivez votre situation en quelques lignes <span class="required">*</span></label>
+                <textarea id="tf-q4-other-val" class="form-textarea" rows="3" placeholder="Décrivez votre situation en quelques lignes" oninput="handlePresenceOtherInput()"></textarea>
               </div>
 
               <div class="tf-actions-bar">
                 <button type="button" class="btn-subtle-slim" onclick="prevTfScreen(4)">
                   ← Retour
                 </button>
-                <button type="button" class="btn-submit-slim" onclick="nextTfScreen(4)">
+                <button type="button" class="btn-submit-slim" id="tf-q4-continue-btn" onclick="nextTfScreen(4)" disabled>
                   <span>Continuer</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </button>
@@ -2046,62 +2390,95 @@
             </div>
 
             <!-- ======================================================= -->
-            <!-- ÉCRAN 5 : Qu'est-ce qui vous bloque le plus ? (Multi)   -->
+            <!-- ÉCRAN 5 : Qu'est-ce qui vous bloque aujourd'hui ? (Max 3) -->
             <!-- ======================================================= -->
             <div class="tf-screen" id="tf-screen-5" style="display: none;">
               <div class="tf-screen-header">
-                <span class="tf-screen-num">5 →</span>
-                <h2 class="tf-question-title">Qu'est-ce qui vous bloque le plus ?</h2>
+                <h2 class="tf-question-title">Qu'est-ce qui vous bloque aujourd'hui ?</h2>
               </div>
-              <p class="tf-question-subtitle">Plusieurs choix possibles — identifiez vos principaux freins.</p>
+              <p class="tf-question-subtitle">Choisissez ce qui vous correspond (jusqu'à 3 réponses).</p>
 
-              <div class="tf-options-list">
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q5', 'Je ne sais pas par où commencer')">
+              <div class="tf-options-grid-2" id="tf-q5-options" role="group" aria-label="Qu'est-ce qui vous bloque aujourd'hui ?">
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleBlocage(this, 'A', 'Je ne sais pas par où commencer')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBlocage(this, 'A', 'Je ne sais pas par où commencer');}">
                   <span class="tf-key-badge">A</span>
-                  <span class="tf-choice-text">Je ne sais pas par où commencer</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Je ne sais pas par où commencer</span>
+                    <span class="tf-choice-examples">tout me semble flou et compliqué</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q5', 'Pas assez de clients')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleBlocage(this, 'B', 'Je n\'ai pas assez de clients')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBlocage(this, 'B', 'Je n\'ai pas assez de clients');}">
                   <span class="tf-key-badge">B</span>
-                  <span class="tf-choice-text">Pas assez de clients</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Je n'ai pas assez de clients</span>
+                    <span class="tf-choice-examples">j'ai un bon produit ou service, mais on ne me voit pas</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q5', 'Pas le temps')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleBlocage(this, 'C', 'Je n\'ai pas le temps')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBlocage(this, 'C', 'Je n\'ai pas le temps');}">
                   <span class="tf-key-badge">C</span>
-                  <span class="tf-choice-text">Pas le temps</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Je n'ai pas le temps</span>
+                    <span class="tf-choice-examples">je suis déjà débordé par mon activité</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q5', 'Manque de compétences')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleBlocage(this, 'D', 'Je ne maîtrise pas le digital')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBlocage(this, 'D', 'Je ne maîtrise pas le digital');}">
                   <span class="tf-key-badge">D</span>
-                  <span class="tf-choice-text">Manque de compétences</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Je ne maîtrise pas le digital</span>
+                    <span class="tf-choice-examples">je ne sais pas comment m'y prendre seul</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q5', 'Budget limité')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleBlocage(this, 'E', 'Mon budget est limité')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBlocage(this, 'E', 'Mon budget est limité');}">
                   <span class="tf-key-badge">E</span>
-                  <span class="tf-choice-text">Budget limité</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Mon budget est limité</span>
+                    <span class="tf-choice-examples">j'ai peur de dépenser sans résultat</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q5', 'Mauvaise expérience passée avec un prestataire')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleBlocage(this, 'F', 'J\'ai déjà été déçu')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBlocage(this, 'F', 'J\'ai déjà été déçu');}">
                   <span class="tf-key-badge">F</span>
-                  <span class="tf-choice-text">Mauvaise expérience passée avec un prestataire</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">J'ai déjà été déçu</span>
+                    <span class="tf-choice-examples">un prestataire m'a mal accompagné ou n'a pas tenu ses promesses</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q5', 'Autre')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed is-full-span" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleBlocage(this, 'G', 'Autre')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBlocage(this, 'G', 'Autre');}">
                   <span class="tf-key-badge">G</span>
-                  <span class="tf-choice-text">Autre</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Autre</span>
+                    <span class="tf-choice-examples">je raconte ce qui me bloque</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
               </div>
 
-              <div class="tf-other-field" id="tf-q5-other-wrap" style="display: none;">
-                <input type="text" id="tf-q5-other-val" class="form-input tf-input-other" placeholder="Précisez votre blocage...">
+              <!-- Phrase d'empathie discrète pour la dernière carte choisie -->
+              <div class="tf-empathy-note" id="tf-q5-empathy" role="status" aria-live="polite">
+                <span class="tf-empathy-dot" aria-hidden="true"></span>
+                <span id="tf-q5-empathy-text"></span>
+              </div>
+
+              <div class="tf-other-field tf-other-field-box" id="tf-q5-other-wrap" style="display: none;">
+                <label class="tf-other-field-label" for="tf-q5-other-val">Racontez en quelques lignes ce qui vous bloque <span class="required">*</span></label>
+                <textarea id="tf-q5-other-val" class="form-textarea" rows="3" placeholder="Racontez en quelques lignes ce qui vous bloque" oninput="handleBlocagesOtherInput()"></textarea>
               </div>
 
               <div class="tf-actions-bar">
                 <button type="button" class="btn-subtle-slim" onclick="prevTfScreen(5)">
                   ← Retour
                 </button>
-                <button type="button" class="btn-submit-slim" onclick="nextTfScreen(5)">
+                <button type="button" class="btn-submit-slim" id="tf-q5-continue-btn" onclick="nextTfScreen(5)" disabled>
                   <span>Continuer</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </button>
@@ -2109,67 +2486,104 @@
             </div>
 
             <!-- ======================================================= -->
-            <!-- ÉCRAN 6 : Qu'attendez-vous de nous ? (Multi)            -->
+            <!-- ÉCRAN 6 : Qu'attendez-vous concrètement de nous ?       -->
             <!-- ======================================================= -->
             <div class="tf-screen" id="tf-screen-6" style="display: none;">
               <div class="tf-screen-header">
-                <span class="tf-screen-num">6 →</span>
                 <h2 class="tf-question-title">Qu'attendez-vous concrètement de nous ?</h2>
               </div>
-              <p class="tf-question-subtitle">Plusieurs choix possibles — cochez les leviers que nous pouvons activer pour vous.</p>
+              <p class="tf-question-subtitle">Choisissez ce que vous aimeriez obtenir (jusqu'à 3 réponses).</p>
 
-              <div class="tf-options-list">
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q6', 'Conseil et stratégie digitale')">
+              <div class="tf-options-grid-2" id="tf-q6-options" role="group" aria-label="Qu'attendez-vous concrètement de nous ?">
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" data-lettre="A" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleAttente(this, 'A', 'Un plan clair')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAttente(this, 'A', 'Un plan clair');}">
                   <span class="tf-key-badge">A</span>
-                  <span class="tf-choice-text">Conseil et stratégie digitale</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Un plan clair</span>
+                    <span class="tf-choice-examples">qu'on m'explique quoi faire, dans quel ordre, pour réussir en ligne</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q6', 'Réseaux sociaux et communication')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" data-lettre="B" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleAttente(this, 'B', 'Des réseaux sociaux qui travaillent pour moi')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAttente(this, 'B', 'Des réseaux sociaux qui travaillent pour moi');}">
                   <span class="tf-key-badge">B</span>
-                  <span class="tf-choice-text">Réseaux sociaux et communication</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Des réseaux sociaux qui travaillent pour moi</span>
+                    <span class="tf-choice-examples">des pages bien tenues, des publications qui attirent</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q6', 'Site web, logo, boutique en ligne')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" data-lettre="C" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleAttente(this, 'C', 'Une vitrine professionnelle')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAttente(this, 'C', 'Une vitrine professionnelle');}">
                   <span class="tf-key-badge">C</span>
-                  <span class="tf-choice-text">Site web, logo, boutique en ligne</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Une vitrine professionnelle</span>
+                    <span class="tf-choice-examples">un site, un logo ou une boutique en ligne qui inspire confiance</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q6', 'Publicité et visibilité sur Google')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" data-lettre="D" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleAttente(this, 'D', 'Plus de visibilité')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAttente(this, 'D', 'Plus de visibilité');}">
                   <span class="tf-key-badge">D</span>
-                  <span class="tf-choice-text">Publicité et visibilité sur Google</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Plus de visibilité</span>
+                    <span class="tf-choice-examples">apparaître sur Google et toucher de nouveaux clients grâce à la publicité</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q6', 'Photos, vidéos et contenu')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" data-lettre="E" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleAttente(this, 'E', 'Du contenu qui donne envie')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAttente(this, 'E', 'Du contenu qui donne envie');}">
                   <span class="tf-key-badge">E</span>
-                  <span class="tf-choice-text">Photos, vidéos et contenu</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Du contenu qui donne envie</span>
+                    <span class="tf-choice-examples">de belles photos, des vidéos et des visuels pour mon activité</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q6', 'Application ou plateforme sur mesure')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" data-lettre="F" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleAttente(this, 'F', 'Un outil fait pour moi')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAttente(this, 'F', 'Un outil fait pour moi');}">
                   <span class="tf-key-badge">F</span>
-                  <span class="tf-choice-text">Application ou plateforme sur mesure</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Un outil fait pour moi</span>
+                    <span class="tf-choice-examples">une application ou une plateforme adaptée à mon métier</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q6', 'Je ne sais pas, j\'ai besoin de conseils')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" data-lettre="G" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleAttente(this, 'G', 'Je ne sais pas encore')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAttente(this, 'G', 'Je ne sais pas encore');}">
                   <span class="tf-key-badge">G</span>
-                  <span class="tf-choice-text">Je ne sais pas, j'ai besoin de conseils</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Je ne sais pas encore</span>
+                    <span class="tf-choice-examples">je veux qu'on m'écoute et qu'on me conseille</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="toggleTfMulti(this, 'tf-q6', 'Autre')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" data-lettre="H" role="checkbox" aria-checked="false" aria-disabled="false" tabindex="0" onclick="toggleAttente(this, 'H', 'Autre')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAttente(this, 'H', 'Autre');}">
                   <span class="tf-key-badge">H</span>
-                  <span class="tf-choice-text">Autre</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Autre</span>
+                    <span class="tf-choice-examples">je décris ce que j'imagine</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
               </div>
 
-              <div class="tf-other-field" id="tf-q6-other-wrap" style="display: none;">
-                <input type="text" id="tf-q6-other-val" class="form-input tf-input-other" placeholder="Précisez ce que vous attendez de nous...">
+              <div class="tf-other-field tf-other-field-box" id="tf-q6-other-wrap" style="display: none;">
+                <label class="tf-other-field-label" for="tf-q6-other-val">Décrivez ce que vous imaginez en quelques lignes <span class="required">*</span></label>
+                <textarea id="tf-q6-other-val" class="form-textarea" rows="3" placeholder="Décrivez ce que vous imaginez en quelques lignes" oninput="handleAttentesOtherInput()"></textarea>
+              </div>
+
+              <!-- Champ facultatif : résultat souhaité dans 3 mois -->
+              <div class="form-group tf-optional-box">
+                <label class="tf-field-label" for="tf-resultat-souhaite">En une phrase, quel résultat aimeriez-vous voir dans 3 mois ? <span class="tf-field-optional">(facultatif)</span></label>
+                <input type="text" id="tf-resultat-souhaite" class="form-input tf-input-lg" placeholder="Ex : Recevoir des demandes régulières sur WhatsApp et inspirer confiance en ligne" oninput="handleResultatSouhaiteInput()">
               </div>
 
               <div class="tf-actions-bar">
                 <button type="button" class="btn-subtle-slim" onclick="prevTfScreen(6)">
                   ← Retour
                 </button>
-                <button type="button" class="btn-submit-slim" onclick="nextTfScreen(6)">
+                <button type="button" class="btn-submit-slim" id="tf-q6-continue-btn" onclick="nextTfScreen(6)" disabled>
                   <span>Continuer</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </button>
@@ -2177,67 +2591,92 @@
             </div>
 
             <!-- ======================================================= -->
-            <!-- ÉCRAN 7 : Avez-vous un budget ? (Un seul choix, fac.)   -->
+            <!-- ÉCRAN 7 : Quel budget souhaitez-vous consacrer ?        -->
             <!-- ======================================================= -->
             <div class="tf-screen" id="tf-screen-7" style="display: none;">
               <div class="tf-screen-header">
-                <span class="tf-screen-num">7 →</span>
-                <h2 class="tf-question-title">Avez-vous un budget ?</h2>
+                <h2 class="tf-question-title">Quel budget souhaitez-vous consacrer à votre projet ?</h2>
               </div>
-              <p class="tf-question-subtitle">Un seul choix (facultatif) — pour dimensionner la proposition la plus adaptée.</p>
+              <p class="tf-question-subtitle">Montants en FCFA. Cela nous aide à vous proposer la solution adaptée, sans aucun engagement.</p>
 
-              <div class="tf-options-list">
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q7', '1 000 000 à 2 000 000 FCFA')">
+              <div class="tf-options-grid-2" id="tf-q7-options" role="radiogroup" aria-label="Quel budget souhaitez-vous consacrer à votre projet ?">
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="radio" aria-checked="false" tabindex="0" onclick="selectBudget(this, 'A', '1 à 2 millions')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBudget(this, 'A', '1 à 2 millions');}">
                   <span class="tf-key-badge">A</span>
-                  <span class="tf-choice-text">1 000 000 à 2 000 000 FCFA</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">1 à 2 millions</span>
+                    <span class="tf-choice-examples">démarrer avec l'essentiel</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q7', '2 000 000 à 4 000 000 FCFA')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="radio" aria-checked="false" tabindex="0" onclick="selectBudget(this, 'B', '2 à 5 millions')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBudget(this, 'B', '2 à 5 millions');}">
                   <span class="tf-key-badge">B</span>
-                  <span class="tf-choice-text">2 000 000 à 4 000 000 FCFA</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">2 à 5 millions</span>
+                    <span class="tf-choice-examples">lancer un projet solide</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q7', '4 000 000 à 6 000 000 FCFA')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="radio" aria-checked="false" tabindex="0" onclick="selectBudget(this, 'C', '5 à 10 millions')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBudget(this, 'C', '5 à 10 millions');}">
                   <span class="tf-key-badge">C</span>
-                  <span class="tf-choice-text">4 000 000 à 6 000 000 FCFA</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">5 à 10 millions</span>
+                    <span class="tf-choice-examples">construire une vraie présence en ligne</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q7', '6 000 000 à 9 000 000 FCFA')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="radio" aria-checked="false" tabindex="0" onclick="selectBudget(this, 'D', '10 à 15 millions')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBudget(this, 'D', '10 à 15 millions');}">
                   <span class="tf-key-badge">D</span>
-                  <span class="tf-choice-text">6 000 000 à 9 000 000 FCFA</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">10 à 15 millions</span>
+                    <span class="tf-choice-examples">un accompagnement complet</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q7', '9 000 000 à 12 000 000 FCFA')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="radio" aria-checked="false" tabindex="0" onclick="selectBudget(this, 'E', 'Plus de 15 millions')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBudget(this, 'E', 'Plus de 15 millions');}">
                   <span class="tf-key-badge">E</span>
-                  <span class="tf-choice-text">9 000 000 à 12 000 000 FCFA</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Plus de 15 millions</span>
+                    <span class="tf-choice-examples">un projet d'envergure</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q7', '12 000 000 à 15 000 000 FCFA')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="radio" aria-checked="false" tabindex="0" onclick="selectBudget(this, 'F', 'J\'ai un budget précis')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBudget(this, 'F', 'J\'ai un budget précis');}">
                   <span class="tf-key-badge">F</span>
-                  <span class="tf-choice-text">12 000 000 à 15 000 000 FCFA</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">J'ai un budget précis</span>
+                    <span class="tf-choice-examples">je saisis mon montant</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q7', 'Je ne sais pas encore, j\'ai besoin de conseils')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed is-full-span" role="radio" aria-checked="false" tabindex="0" onclick="selectBudget(this, 'G', 'Je ne sais pas encore')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBudget(this, 'G', 'Je ne sais pas encore');}">
                   <span class="tf-key-badge">G</span>
-                  <span class="tf-choice-text">Je ne sais pas encore, j'ai besoin de conseils</span>
-                  <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
-                </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q7', 'Autre')">
-                  <span class="tf-key-badge">H</span>
-                  <span class="tf-choice-text">Autre : j'ai un budget précis</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Je ne sais pas encore</span>
+                    <span class="tf-choice-examples">j'ai besoin d'une estimation</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
               </div>
 
-              <div class="tf-other-field" id="tf-q7-other-wrap" style="display: none;">
-                <input type="text" id="tf-q7-other-val" class="form-input tf-input-other" placeholder="Montant en FCFA...">
+              <div class="tf-other-field tf-other-field-box" id="tf-q7-other-wrap" style="display: none;">
+                <label class="tf-other-field-label" for="tf-q7-other-val">Indiquez votre budget en FCFA <span class="required">*</span></label>
+                <div class="tf-currency-input-wrap">
+                  <input type="text" inputmode="numeric" id="tf-q7-other-val" class="form-input tf-input-other" placeholder="Ex : 3 500 000" oninput="handleBudgetPrecisInput(this)">
+                  <span class="tf-currency-unit">FCFA</span>
+                </div>
               </div>
 
               <div class="tf-actions-bar">
                 <button type="button" class="btn-subtle-slim" onclick="prevTfScreen(7)">
                   ← Retour
                 </button>
-                <button type="button" class="btn-submit-slim" onclick="nextTfScreen(7)">
+                <button type="button" class="btn-submit-slim" id="tf-q7-continue-btn" onclick="nextTfScreen(7)" disabled>
                   <span>Continuer</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </button>
@@ -2249,30 +2688,44 @@
             <!-- ======================================================= -->
             <div class="tf-screen" id="tf-screen-8" style="display: none;">
               <div class="tf-screen-header">
-                <span class="tf-screen-num">8 →</span>
                 <h2 class="tf-question-title">Quand souhaitez-vous démarrer ?</h2>
               </div>
-              <p class="tf-question-subtitle">Sélectionnez le délai envisagé pour débuter la collaboration.</p>
+              <p class="tf-question-subtitle">Cela nous aide à organiser notre planning pour vous.</p>
 
-              <div class="tf-options-list">
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q8', 'Dès que possible')">
+              <div class="tf-options-grid-2" id="tf-q8-options" role="radiogroup" aria-label="Quand souhaitez-vous démarrer ?">
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="radio" aria-checked="false" tabindex="0" onclick="selectDelaiDemarrage(this, 'A', 'Tout de suite')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDelaiDemarrage(this, 'A', 'Tout de suite');}">
                   <span class="tf-key-badge">A</span>
-                  <span class="tf-choice-text">Dès que possible</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Tout de suite</span>
+                    <span class="tf-choice-examples">c'est urgent, je veux commencer cette semaine</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q8', 'Ce mois-ci')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="radio" aria-checked="false" tabindex="0" onclick="selectDelaiDemarrage(this, 'B', 'Dans les 2 à 4 semaines')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDelaiDemarrage(this, 'B', 'Dans les 2 à 4 semaines');}">
                   <span class="tf-key-badge">B</span>
-                  <span class="tf-choice-text">Ce mois-ci</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Dans les 2 à 4 semaines</span>
+                    <span class="tf-choice-examples">je prépare mon lancement</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q8', 'Dans 2 à 3 mois')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="radio" aria-checked="false" tabindex="0" onclick="selectDelaiDemarrage(this, 'C', 'Dans 1 à 3 mois')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDelaiDemarrage(this, 'C', 'Dans 1 à 3 mois');}">
                   <span class="tf-key-badge">C</span>
-                  <span class="tf-choice-text">Dans 2 à 3 mois</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Dans 1 à 3 mois</span>
+                    <span class="tf-choice-examples">je me prépare tranquillement</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q8', 'Pas encore fixé')">
+
+                <div class="tf-choice-card tf-choice-card-rich tf-choice-card-detailed" role="radio" aria-checked="false" tabindex="0" onclick="selectDelaiDemarrage(this, 'D', 'Je ne suis pas encore fixé')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDelaiDemarrage(this, 'D', 'Je ne suis pas encore fixé');}">
                   <span class="tf-key-badge">D</span>
-                  <span class="tf-choice-text">Pas encore fixé</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Je ne suis pas encore fixé</span>
+                    <span class="tf-choice-examples">je me renseigne d'abord</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
               </div>
@@ -2281,7 +2734,7 @@
                 <button type="button" class="btn-subtle-slim" onclick="prevTfScreen(8)">
                   ← Retour
                 </button>
-                <button type="button" class="btn-submit-slim" onclick="nextTfScreen(8)">
+                <button type="button" class="btn-submit-slim" id="tf-q8-continue-btn" onclick="nextTfScreen(8)" disabled>
                   <span>Continuer</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </button>
@@ -2289,24 +2742,24 @@
             </div>
 
             <!-- ======================================================= -->
-            <!-- ÉCRAN 9 : Avez-vous autre chose à nous dire ? (Texte)   -->
+            <!-- ÉCRAN 9 : Y a-t-il autre chose que vous aimeriez dire ? -->
             <!-- ======================================================= -->
             <div class="tf-screen" id="tf-screen-9" style="display: none;">
               <div class="tf-screen-header">
-                <span class="tf-screen-num">9 →</span>
-                <h2 class="tf-question-title">Avez-vous autre chose à nous dire ?</h2>
+                <h2 class="tf-question-title">Y a-t-il autre chose que vous aimeriez nous dire ?</h2>
               </div>
-              <p class="tf-question-subtitle">Décrivez avec vos propres mots ce que vous souhaitez, ce qui n'est pas dans la liste.</p>
+              <p class="tf-question-subtitle">Facultatif. Une question, une précision, une idée : écrivez librement, nous lisons chaque message.</p>
 
               <div class="form-group" style="margin-top: 14px;">
-                <textarea id="tf-free-text" class="form-textarea" rows="7" placeholder="Exprimez librement vos besoins, vos idées, vos contraintes spécifiques ou vos priorités... (facultatif)"></textarea>
+                <textarea id="tf-message-libre" class="form-textarea" rows="6" maxlength="1000" placeholder="Écrivez ici..." oninput="handleMessageLibreInput(this)"></textarea>
+                <div class="tf-char-counter" id="tf-message-libre-count" aria-live="polite">0 / 1 000 caractères</div>
               </div>
 
               <div class="tf-actions-bar">
                 <button type="button" class="btn-subtle-slim" onclick="prevTfScreen(9)">
                   ← Retour
                 </button>
-                <button type="button" class="btn-submit-slim" onclick="nextTfScreen(9)">
+                <button type="button" class="btn-submit-slim" id="tf-q9-continue-btn" onclick="nextTfScreen(9)">
                   <span>Continuer</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </button>
@@ -2318,42 +2771,160 @@
             <!-- ======================================================= -->
             <div class="tf-screen" id="tf-screen-10" style="display: none;">
               <div class="tf-screen-header">
-                <span class="tf-screen-num">10 →</span>
-                <h2 class="tf-question-title">Vos coordonnées</h2>
+                <h2 class="tf-question-title">Comment pouvons-nous vous joindre ?</h2>
               </div>
-              <p class="tf-question-subtitle">Renseignez vos coordonnées directes pour recevoir votre plan de digitalisation.</p>
+              <p class="tf-question-subtitle">Dernière étape. Nous vous recontactons avec une recommandation personnalisée.</p>
 
-              <div class="tf-inputs-group">
+              <div class="tf-company-fields">
+                <!-- 1. Nom complet -->
                 <div class="form-group">
                   <label class="tf-field-label" for="tf-client-name">Nom complet <span class="required">*</span></label>
-                  <input type="text" id="tf-client-name" class="form-input tf-input-lg" placeholder="Ex : Sarah Touré" required>
+                  <input type="text" id="tf-client-name" class="form-input tf-input-lg" placeholder="Ex : Amina Mahamat" autocomplete="name" aria-required="true" oninput="handleContactInput('name')" onblur="handleContactBlur('name')">
+                  <div class="tf-field-error" id="tf-err-name" role="alert"></div>
                 </div>
 
-                <div class="form-group" style="margin-top: 18px;">
-                  <label class="tf-field-label" for="tf-client-whatsapp">Numéro WhatsApp direct <span class="required">*</span></label>
-                  <input type="tel" id="tf-client-whatsapp" class="form-input tf-input-lg" placeholder="Ex : +225 07 77 95 73 37" required>
+                <!-- 2. Numéro WhatsApp avec sélecteur d'indicatif (+235 Tchad par défaut) -->
+                <div class="form-group">
+                  <label class="tf-field-label" for="tf-client-whatsapp">Numéro WhatsApp <span class="required">*</span></label>
+                  <div class="tf-phone-group">
+                    <select id="tf-client-country-code" class="tf-country-select" aria-label="Indicatif du pays" onchange="handleContactInput('whatsapp')">
+                      <option value="+235" selected>🇹🇩 Tchad (+235)</option>
+                      <option value="+225">🇨🇮 Côte d'Ivoire (+225)</option>
+                      <option value="+237">🇨🇲 Cameroun (+237)</option>
+                      <option value="+221">🇸🇳 Sénégal (+221)</option>
+                      <option value="+241">🇬🇦 Gabon (+241)</option>
+                      <option value="+242">🇨🇬 Congo (+242)</option>
+                      <option value="+243">🇨🇩 RD Congo (+243)</option>
+                      <option value="+223">🇲🇱 Mali (+223)</option>
+                      <option value="+226">🇧🇫 Burkina Faso (+226)</option>
+                      <option value="+229">🇧🇯 Bénin (+229)</option>
+                      <option value="+228">🇹🇬 Togo (+228)</option>
+                      <option value="+227">🇳🇪 Niger (+227)</option>
+                      <option value="+224">🇬🇳 Guinée (+224)</option>
+                      <option value="+236">🇨🇫 Centrafrique (+236)</option>
+                      <option value="+212">🇲🇦 Maroc (+212)</option>
+                      <option value="+216">🇹🇳 Tunisie (+216)</option>
+                      <option value="+213">🇩🇿 Algérie (+213)</option>
+                      <option value="+33">🇫🇷 France (+33)</option>
+                      <option value="+32">🇧🇪 Belgique (+32)</option>
+                      <option value="+41">🇨🇭 Suisse (+41)</option>
+                      <option value="+1">🇨🇦/🇺🇸 +1</option>
+                    </select>
+                    <input type="tel" inputmode="numeric" id="tf-client-whatsapp" class="form-input tf-input-lg" placeholder="Ex : 66123456" autocomplete="tel-national" aria-required="true" oninput="handleContactInput('whatsapp')" onblur="handleContactBlur('whatsapp')">
+                  </div>
+                  <div class="tf-field-hint">Le numéro sur lequel nous pouvons vous écrire</div>
+                  <div class="tf-field-error" id="tf-err-whatsapp" role="alert"></div>
                 </div>
 
-                <div class="form-group" style="margin-top: 18px;">
-                  <label class="tf-field-label" for="tf-client-email">Adresse e-mail (facultatif)</label>
-                  <input type="email" id="tf-client-email" class="form-input tf-input-lg" placeholder="Ex : sarah@monentreprise.com">
+                <!-- 3. Adresse e-mail (facultatif) -->
+                <div class="form-group">
+                  <label class="tf-field-label" for="tf-client-email">Adresse e-mail <span class="tf-field-optional">(facultatif)</span></label>
+                  <input type="email" id="tf-client-email" class="form-input tf-input-lg" placeholder="Ex : amina@monentreprise.com" autocomplete="email" oninput="handleContactInput('email')" onblur="handleContactBlur('email')">
+                  <div class="tf-field-error" id="tf-err-email" role="alert"></div>
+                </div>
+
+                <!-- 4. Comment préférez-vous être contacté ? -->
+                <div class="form-group">
+                  <span class="tf-field-label" id="tf-contact-pref-label">Comment préférez-vous être contacté ? <span class="tf-field-optional">(facultatif)</span></span>
+                  <div class="tf-options-grid-3" id="tf-contact-pref-options" role="radiogroup" aria-labelledby="tf-contact-pref-label">
+                    <div class="tf-choice-card tf-choice-card-rich is-selected" role="radio" aria-checked="true" tabindex="0" onclick="selectContactPrefere(this, 'WhatsApp')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectContactPrefere(this, 'WhatsApp');}">
+                      <div class="tf-choice-content">
+                        <span class="tf-choice-title">WhatsApp</span>
+                      </div>
+                      <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                    </div>
+
+                    <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectContactPrefere(this, 'Appel téléphonique')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectContactPrefere(this, 'Appel téléphonique');}">
+                      <div class="tf-choice-content">
+                        <span class="tf-choice-title">Appel téléphonique</span>
+                      </div>
+                      <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                    </div>
+
+                    <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectContactPrefere(this, 'E-mail')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectContactPrefere(this, 'E-mail');}">
+                      <div class="tf-choice-content">
+                        <span class="tf-choice-title">E-mail</span>
+                      </div>
+                      <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 5. Meilleur moment pour vous joindre -->
+                <div class="form-group">
+                  <span class="tf-field-label" id="tf-moment-label">Meilleur moment pour vous joindre <span class="tf-field-optional">(facultatif)</span></span>
+                  <div class="tf-options-grid-3" id="tf-moment-options" role="radiogroup" aria-labelledby="tf-moment-label">
+                    <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectMomentContact(this, 'Matin')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMomentContact(this, 'Matin');}">
+                      <div class="tf-choice-content">
+                        <span class="tf-choice-title">Matin</span>
+                      </div>
+                      <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                    </div>
+
+                    <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectMomentContact(this, 'Après-midi')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMomentContact(this, 'Après-midi');}">
+                      <div class="tf-choice-content">
+                        <span class="tf-choice-title">Après-midi</span>
+                      </div>
+                      <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                    </div>
+
+                    <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectMomentContact(this, 'Soir')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMomentContact(this, 'Soir');}">
+                      <div class="tf-choice-content">
+                        <span class="tf-choice-title">Soir</span>
+                      </div>
+                      <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <div class="tf-actions-bar" style="margin-top: 30px;">
+              <!-- Erreur d'envoi éventuelle -->
+              <div class="tf-submit-error-banner" id="tf-submit-error" role="alert">
+                Un problème est survenu, veuillez réessayer
+              </div>
+
+              <div class="tf-actions-bar" style="margin-top: 28px;">
                 <button type="button" class="btn-subtle-slim" onclick="prevTfScreen(10)">
                   ← Retour
                 </button>
-                <button type="submit" class="btn-submit-slim">
-                  <span>Envoyer ma demande</span>
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.199.534 1.286.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.861.174.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.174.231-.145.39-.087s1.011.477 1.184.564.289.13.332.203c.044.072.044.419-.1.824z"/>
-                  </svg>
+                <button type="submit" class="btn-submit-slim" id="tf-q10-submit-btn" disabled>
+                  <span id="tf-q10-submit-label">Je veux être contacté</span>
+                  <svg id="tf-q10-submit-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </button>
               </div>
+
+              <p class="tf-privacy-note">
+                Vos informations restent confidentielles et ne servent qu'à vous contacter.
+              </p>
             </div>
 
           </form>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- PAGE DE CONFIRMATION DÉDIÉE AU PARCOURS DIGITALISATION        -->
+        <!-- ============================================================= -->
+        <div class="tf-confirmation-pane" id="pane-digitaliser-confirmation" role="status" aria-live="polite">
+          <div class="confirmation-icon-wrapper">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h2 class="confirmation-title" id="tf-confirmation-title">Merci, votre demande est bien reçue !</h2>
+          <p class="confirmation-desc">
+            Notre équipe étudie vos réponses et vous prépare une recommandation personnalisée. Vous serez contacté sous 24 heures.
+          </p>
+          <div class="tf-confirmation-actions">
+            <a href="#" id="tf-confirmation-whatsapp-btn" class="tf-btn-whatsapp-cta" target="_blank" rel="noopener noreferrer">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.199.534 1.286.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.861.174.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.174.231-.145.39-.087s1.011.477 1.184.564.289.13.332.203c.044.072.044.419-.1.824z"/>
+              </svg>
+              <span>Discuter sur WhatsApp maintenant</span>
+            </a>
+            <a href="index.html" class="tf-btn-home-outline">
+              Retour à l'accueil
+            </a>
+          </div>
         </div>
 
       </div>
@@ -3183,6 +3754,748 @@
       updateEntrepriseContinueState();
     }
 
+    // Variable dédiée à l'étape "Pourquoi voulez-vous digitaliser votre entreprise ?" (max 3 choix)
+    const RAISONS_MAX_SELECTION = 3;
+    let raisons_digitalisation = {
+      choix: [],
+      precision_autre: ''
+    };
+    window.raisons_digitalisation = raisons_digitalisation;
+
+    function isRaisonsStepValid() {
+      if (!raisons_digitalisation.choix || raisons_digitalisation.choix.length === 0) {
+        return false;
+      }
+      const hasAutre = raisons_digitalisation.choix.some(item => item.lettre === 'G');
+      if (hasAutre) {
+        const otherInput = document.getElementById('tf-q3-other-val');
+        const txt = otherInput ? otherInput.value.trim() : '';
+        return txt.length > 0;
+      }
+      return true;
+    }
+
+    function updateRaisonsCardsLimitState() {
+      const group = document.getElementById('tf-q3-options');
+      if (!group) return;
+      const limitReached = raisons_digitalisation.choix.length >= RAISONS_MAX_SELECTION;
+      group.querySelectorAll('.tf-choice-card').forEach(card => {
+        const isSelected = card.classList.contains('is-selected');
+        if (limitReached && !isSelected) {
+          card.classList.add('is-limit-disabled');
+          card.setAttribute('aria-disabled', 'true');
+        } else {
+          card.classList.remove('is-limit-disabled');
+          card.setAttribute('aria-disabled', 'false');
+        }
+      });
+    }
+
+    function updateRaisonsContinueState() {
+      const continueBtn = document.getElementById('tf-q3-continue-btn');
+      if (!continueBtn) return;
+      continueBtn.disabled = !isRaisonsStepValid();
+    }
+
+    function syncRaisonsToSelections() {
+      const otherInput = document.getElementById('tf-q3-other-val');
+      const hasAutre = raisons_digitalisation.choix.some(item => item.lettre === 'G');
+      raisons_digitalisation.precision_autre = hasAutre && otherInput ? otherInput.value.trim() : '';
+      window.raisons_digitalisation = raisons_digitalisation;
+
+      tfSelections['tf-q3'] = new Set(
+        raisons_digitalisation.choix.map(item => {
+          if (item.lettre === 'G' && raisons_digitalisation.precision_autre) {
+            return `${item.lettre}. ${item.titre} — ${raisons_digitalisation.precision_autre}`;
+          }
+          return `${item.lettre}. ${item.titre}`;
+        })
+      );
+    }
+
+    function toggleRaisonDigitalisation(element, lettre, titre) {
+      const existingIndex = raisons_digitalisation.choix.findIndex(item => item.lettre === lettre);
+
+      if (existingIndex !== -1) {
+        // Désélectionner
+        raisons_digitalisation.choix.splice(existingIndex, 1);
+        element.classList.remove('is-selected');
+        element.setAttribute('aria-checked', 'false');
+      } else {
+        // Bloquer au-delà de 3 choix
+        if (raisons_digitalisation.choix.length >= RAISONS_MAX_SELECTION) {
+          return;
+        }
+        raisons_digitalisation.choix.push({ lettre: lettre, titre: titre });
+        element.classList.add('is-selected');
+        element.setAttribute('aria-checked', 'true');
+      }
+
+      const otherWrap = document.getElementById('tf-q3-other-wrap');
+      const otherInput = document.getElementById('tf-q3-other-val');
+      const hasAutre = raisons_digitalisation.choix.some(item => item.lettre === 'G');
+
+      if (otherWrap && otherInput) {
+        if (hasAutre) {
+          otherWrap.style.display = 'block';
+          otherInput.setAttribute('aria-required', 'true');
+          if (lettre === 'G' && existingIndex === -1) {
+            setTimeout(() => otherInput.focus(), 40);
+          }
+        } else {
+          otherWrap.style.display = 'none';
+          otherInput.removeAttribute('aria-required');
+        }
+      }
+
+      syncRaisonsToSelections();
+      updateRaisonsCardsLimitState();
+      updateRaisonsContinueState();
+    }
+
+    function handleRaisonsOtherInput() {
+      syncRaisonsToSelections();
+      updateRaisonsContinueState();
+    }
+
+    // Variable dédiée à l'étape "Quelle est votre présence en ligne aujourd'hui ?"
+    let presence_en_ligne = null;
+    window.presence_en_ligne = presence_en_ligne;
+
+    function isPresenceStepValid() {
+      if (!presence_en_ligne || !presence_en_ligne.lettre || !presence_en_ligne.titre) {
+        return false;
+      }
+      if (presence_en_ligne.lettre === 'F') {
+        const otherInput = document.getElementById('tf-q4-other-val');
+        const txt = otherInput ? otherInput.value.trim() : '';
+        return txt.length > 0;
+      }
+      return true;
+    }
+
+    function updatePresenceContinueState() {
+      const continueBtn = document.getElementById('tf-q4-continue-btn');
+      if (!continueBtn) return;
+      continueBtn.disabled = !isPresenceStepValid();
+    }
+
+    function selectPresenceEnLigne(element, lettre, titre) {
+      const group = document.getElementById('tf-q4-options');
+      if (group) {
+        group.querySelectorAll('.tf-choice-card').forEach(card => {
+          card.classList.remove('is-selected');
+          card.setAttribute('aria-checked', 'false');
+        });
+      }
+      element.classList.add('is-selected');
+      element.setAttribute('aria-checked', 'true');
+
+      const otherWrap = document.getElementById('tf-q4-other-wrap');
+      const otherInput = document.getElementById('tf-q4-other-val');
+      const isAutre = (lettre === 'F');
+
+      if (otherWrap && otherInput) {
+        if (isAutre) {
+          otherWrap.style.display = 'block';
+          otherInput.setAttribute('aria-required', 'true');
+          setTimeout(() => otherInput.focus(), 40);
+        } else {
+          otherWrap.style.display = 'none';
+          otherInput.removeAttribute('aria-required');
+        }
+      }
+
+      const precision = isAutre && otherInput ? otherInput.value.trim() : '';
+      presence_en_ligne = {
+        lettre: lettre,
+        titre: titre,
+        precision: precision
+      };
+      window.presence_en_ligne = presence_en_ligne;
+      tfSelections['tf-q4'] = isAutre
+        ? (precision ? `${lettre}. ${titre} — ${precision}` : `${lettre}. ${titre}`)
+        : `${lettre}. ${titre}`;
+
+      updatePresenceContinueState();
+    }
+
+    function handlePresenceOtherInput() {
+      if (presence_en_ligne && presence_en_ligne.lettre === 'F') {
+        const otherInput = document.getElementById('tf-q4-other-val');
+        const precision = otherInput ? otherInput.value.trim() : '';
+        presence_en_ligne.precision = precision;
+        window.presence_en_ligne = presence_en_ligne;
+        tfSelections['tf-q4'] = precision
+          ? `${presence_en_ligne.lettre}. ${presence_en_ligne.titre} — ${precision}`
+          : `${presence_en_ligne.lettre}. ${presence_en_ligne.titre}`;
+      }
+      updatePresenceContinueState();
+    }
+
+    // Variable dédiée à l'étape "Qu'est-ce qui vous bloque aujourd'hui ?" (max 3 choix + phrases d'empathie)
+    const BLOCAGES_MAX_SELECTION = 3;
+    const BLOCAGES_EMPATHIE = {
+      A: "Beaucoup d'entrepreneurs commencent ainsi. Nous vous guidons pas à pas.",
+      B: "Un bon produit mérite d'être vu. Nous vous aidons à attirer les bons clients.",
+      C: "Nous nous occupons du digital pour que vous gardiez votre temps pour votre activité.",
+      D: "Pas besoin d'être expert : nous nous occupons de la technique.",
+      E: "Nous vous proposons des solutions adaptées à votre budget, avec des prix clairs dès le départ.",
+      F: "Chez nous, vous savez ce que vous payez et ce que vous recevez."
+    };
+
+    let blocages = {
+      choix: [],
+      precision_autre: ''
+    };
+    window.blocages = blocages;
+
+    function isBlocagesStepValid() {
+      if (!blocages.choix || blocages.choix.length === 0) {
+        return false;
+      }
+      const hasAutre = blocages.choix.some(item => item.lettre === 'G');
+      if (hasAutre) {
+        const otherInput = document.getElementById('tf-q5-other-val');
+        const txt = otherInput ? otherInput.value.trim() : '';
+        return txt.length > 0;
+      }
+      return true;
+    }
+
+    function updateBlocagesEmpathy() {
+      const box = document.getElementById('tf-q5-empathy');
+      const txtEl = document.getElementById('tf-q5-empathy-text');
+      if (!box || !txtEl) return;
+
+      // Phrase de la dernière carte sélectionnée disposant d'une phrase d'empathie
+      let lastPhrase = '';
+      for (let i = blocages.choix.length - 1; i >= 0; i--) {
+        const lettre = blocages.choix[i].lettre;
+        if (BLOCAGES_EMPATHIE[lettre]) {
+          lastPhrase = BLOCAGES_EMPATHIE[lettre];
+          break;
+        }
+      }
+
+      if (lastPhrase) {
+        txtEl.textContent = lastPhrase;
+        box.classList.add('is-visible');
+      } else {
+        txtEl.textContent = '';
+        box.classList.remove('is-visible');
+      }
+    }
+
+    function updateBlocagesCardsLimitState() {
+      const group = document.getElementById('tf-q5-options');
+      if (!group) return;
+      const limitReached = blocages.choix.length >= BLOCAGES_MAX_SELECTION;
+      group.querySelectorAll('.tf-choice-card').forEach(card => {
+        const isSelected = card.classList.contains('is-selected');
+        if (limitReached && !isSelected) {
+          card.classList.add('is-limit-disabled');
+          card.setAttribute('aria-disabled', 'true');
+        } else {
+          card.classList.remove('is-limit-disabled');
+          card.setAttribute('aria-disabled', 'false');
+        }
+      });
+    }
+
+    function updateBlocagesContinueState() {
+      const continueBtn = document.getElementById('tf-q5-continue-btn');
+      if (!continueBtn) return;
+      continueBtn.disabled = !isBlocagesStepValid();
+    }
+
+    function syncBlocagesToSelections() {
+      const otherInput = document.getElementById('tf-q5-other-val');
+      const hasAutre = blocages.choix.some(item => item.lettre === 'G');
+      blocages.precision_autre = hasAutre && otherInput ? otherInput.value.trim() : '';
+      window.blocages = blocages;
+
+      tfSelections['tf-q5'] = new Set(
+        blocages.choix.map(item => {
+          if (item.lettre === 'G' && blocages.precision_autre) {
+            return `${item.lettre}. ${item.titre} — ${blocages.precision_autre}`;
+          }
+          return `${item.lettre}. ${item.titre}`;
+        })
+      );
+    }
+
+    function toggleBlocage(element, lettre, titre) {
+      const existingIndex = blocages.choix.findIndex(item => item.lettre === lettre);
+
+      if (existingIndex !== -1) {
+        blocages.choix.splice(existingIndex, 1);
+        element.classList.remove('is-selected');
+        element.setAttribute('aria-checked', 'false');
+      } else {
+        if (blocages.choix.length >= BLOCAGES_MAX_SELECTION) {
+          return;
+        }
+        blocages.choix.push({ lettre: lettre, titre: titre });
+        element.classList.add('is-selected');
+        element.setAttribute('aria-checked', 'true');
+      }
+
+      const otherWrap = document.getElementById('tf-q5-other-wrap');
+      const otherInput = document.getElementById('tf-q5-other-val');
+      const hasAutre = blocages.choix.some(item => item.lettre === 'G');
+
+      if (otherWrap && otherInput) {
+        if (hasAutre) {
+          otherWrap.style.display = 'block';
+          otherInput.setAttribute('aria-required', 'true');
+          if (lettre === 'G' && existingIndex === -1) {
+            setTimeout(() => otherInput.focus(), 40);
+          }
+        } else {
+          otherWrap.style.display = 'none';
+          otherInput.removeAttribute('aria-required');
+        }
+      }
+
+      syncBlocagesToSelections();
+      updateBlocagesEmpathy();
+      updateBlocagesCardsLimitState();
+      updateBlocagesContinueState();
+    }
+
+    function handleBlocagesOtherInput() {
+      syncBlocagesToSelections();
+      updateBlocagesContinueState();
+    }
+
+    // Variables dédiées à l'étape 6 "Qu'attendez-vous concrètement de nous ?" (max 3 choix + G exclusif)
+    const ATTENTES_MAX_SELECTION = 3;
+    let attentes = {
+      choix: [],
+      precision_autre: ''
+    };
+    let resultat_souhaite = '';
+    window.attentes = attentes;
+    window.resultat_souhaite = resultat_souhaite;
+
+    function isAttentesStepValid() {
+      if (!attentes.choix || attentes.choix.length === 0) {
+        return false;
+      }
+      const hasAutre = attentes.choix.some(item => item.lettre === 'H');
+      if (hasAutre) {
+        const otherInput = document.getElementById('tf-q6-other-val');
+        const txt = otherInput ? otherInput.value.trim() : '';
+        return txt.length > 0;
+      }
+      return true;
+    }
+
+    function updateAttentesCardsLimitState() {
+      const group = document.getElementById('tf-q6-options');
+      if (!group) return;
+      const limitReached = attentes.choix.length >= ATTENTES_MAX_SELECTION;
+      group.querySelectorAll('.tf-choice-card').forEach(card => {
+        const isSelected = card.classList.contains('is-selected');
+        const lettre = card.getAttribute('data-lettre');
+        // G reste toujours cliquable (pour basculer sur "Je ne sais pas encore")
+        if (limitReached && !isSelected && lettre !== 'G') {
+          card.classList.add('is-limit-disabled');
+          card.setAttribute('aria-disabled', 'true');
+        } else {
+          card.classList.remove('is-limit-disabled');
+          card.setAttribute('aria-disabled', 'false');
+        }
+      });
+    }
+
+    function updateAttentesContinueState() {
+      const continueBtn = document.getElementById('tf-q6-continue-btn');
+      if (!continueBtn) return;
+      continueBtn.disabled = !isAttentesStepValid();
+    }
+
+    function syncAttentesToSelections() {
+      const otherInput = document.getElementById('tf-q6-other-val');
+      const hasAutre = attentes.choix.some(item => item.lettre === 'H');
+      attentes.precision_autre = hasAutre && otherInput ? otherInput.value.trim() : '';
+      window.attentes = attentes;
+
+      tfSelections['tf-q6'] = new Set(
+        attentes.choix.map(item => {
+          if (item.lettre === 'H' && attentes.precision_autre) {
+            return `${item.lettre}. ${item.titre} — ${attentes.precision_autre}`;
+          }
+          return `${item.lettre}. ${item.titre}`;
+        })
+      );
+    }
+
+    function toggleAttente(element, lettre, titre) {
+      const group = document.getElementById('tf-q6-options');
+      const existingIndex = attentes.choix.findIndex(item => item.lettre === lettre);
+
+      if (existingIndex !== -1) {
+        // Désélectionner
+        attentes.choix.splice(existingIndex, 1);
+        element.classList.remove('is-selected');
+        element.setAttribute('aria-checked', 'false');
+      } else {
+        if (lettre === 'G') {
+          // "Je ne sais pas encore" désélectionne toutes les autres cartes
+          attentes.choix = [{ lettre: lettre, titre: titre }];
+          if (group) {
+            group.querySelectorAll('.tf-choice-card').forEach(c => {
+              c.classList.remove('is-selected');
+              c.setAttribute('aria-checked', 'false');
+            });
+          }
+          element.classList.add('is-selected');
+          element.setAttribute('aria-checked', 'true');
+        } else {
+          // Si G était sélectionné, on le désélectionne d'abord
+          const gIndex = attentes.choix.findIndex(item => item.lettre === 'G');
+          if (gIndex !== -1) {
+            attentes.choix.splice(gIndex, 1);
+            const gCard = group ? group.querySelector('.tf-choice-card[data-lettre="G"]') : null;
+            if (gCard) {
+              gCard.classList.remove('is-selected');
+              gCard.setAttribute('aria-checked', 'false');
+            }
+          }
+
+          if (attentes.choix.length >= ATTENTES_MAX_SELECTION) {
+            return;
+          }
+
+          attentes.choix.push({ lettre: lettre, titre: titre });
+          element.classList.add('is-selected');
+          element.setAttribute('aria-checked', 'true');
+        }
+      }
+
+      const otherWrap = document.getElementById('tf-q6-other-wrap');
+      const otherInput = document.getElementById('tf-q6-other-val');
+      const hasAutre = attentes.choix.some(item => item.lettre === 'H');
+
+      if (otherWrap && otherInput) {
+        if (hasAutre) {
+          otherWrap.style.display = 'block';
+          otherInput.setAttribute('aria-required', 'true');
+          if (lettre === 'H' && existingIndex === -1) {
+            setTimeout(() => otherInput.focus(), 40);
+          }
+        } else {
+          otherWrap.style.display = 'none';
+          otherInput.removeAttribute('aria-required');
+        }
+      }
+
+      syncAttentesToSelections();
+      updateAttentesCardsLimitState();
+      updateAttentesContinueState();
+    }
+
+    function handleAttentesOtherInput() {
+      syncAttentesToSelections();
+      updateAttentesContinueState();
+    }
+
+    function handleResultatSouhaiteInput() {
+      resultat_souhaite = document.getElementById('tf-resultat-souhaite')?.value.trim() || '';
+      window.resultat_souhaite = resultat_souhaite;
+    }
+
+    // Variable dédiée à l'étape 7 "Quel budget souhaitez-vous consacrer à votre projet ?"
+    let budget = null;
+    window.budget = budget;
+
+    function formatMilliersFCFA(raw) {
+      const digits = (raw || '').replace(/\D/g, '');
+      if (!digits) return '';
+      return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    function isBudgetStepValid() {
+      if (!budget || !budget.lettre || !budget.titre) {
+        return false;
+      }
+      if (budget.lettre === 'F') {
+        const input = document.getElementById('tf-q7-other-val');
+        const digits = input ? input.value.replace(/\D/g, '') : '';
+        return digits.length > 0 && Number(digits) > 0;
+      }
+      return true;
+    }
+
+    function updateBudgetContinueState() {
+      const continueBtn = document.getElementById('tf-q7-continue-btn');
+      if (!continueBtn) return;
+      continueBtn.disabled = !isBudgetStepValid();
+    }
+
+    function selectBudget(element, lettre, titre) {
+      const group = document.getElementById('tf-q7-options');
+      if (group) {
+        group.querySelectorAll('.tf-choice-card').forEach(card => {
+          card.classList.remove('is-selected');
+          card.setAttribute('aria-checked', 'false');
+        });
+      }
+      element.classList.add('is-selected');
+      element.setAttribute('aria-checked', 'true');
+
+      const otherWrap = document.getElementById('tf-q7-other-wrap');
+      const otherInput = document.getElementById('tf-q7-other-val');
+      const isPrecis = (lettre === 'F');
+
+      if (otherWrap && otherInput) {
+        if (isPrecis) {
+          otherWrap.style.display = 'block';
+          otherInput.setAttribute('aria-required', 'true');
+          setTimeout(() => otherInput.focus(), 40);
+        } else {
+          otherWrap.style.display = 'none';
+          otherInput.removeAttribute('aria-required');
+        }
+      }
+
+      const formatted = isPrecis && otherInput ? formatMilliersFCFA(otherInput.value) : '';
+      const rawDigits = formatted.replace(/\D/g, '');
+      budget = {
+        lettre: lettre,
+        titre: titre,
+        montant: isPrecis ? (rawDigits ? Number(rawDigits) : null) : null,
+        montant_formate: isPrecis && formatted ? `${formatted} FCFA` : ''
+      };
+      window.budget = budget;
+      tfSelections['tf-q7'] = isPrecis
+        ? (formatted ? `${lettre}. ${titre} (${formatted} FCFA)` : `${lettre}. ${titre}`)
+        : `${lettre}. ${titre}`;
+
+      updateBudgetContinueState();
+    }
+
+    function handleBudgetPrecisInput(inputEl) {
+      const formatted = formatMilliersFCFA(inputEl.value);
+      inputEl.value = formatted;
+      const rawDigits = formatted.replace(/\D/g, '');
+
+      if (budget && budget.lettre === 'F') {
+        budget.montant = rawDigits ? Number(rawDigits) : null;
+        budget.montant_formate = formatted ? `${formatted} FCFA` : '';
+        window.budget = budget;
+        tfSelections['tf-q7'] = formatted
+          ? `${budget.lettre}. ${budget.titre} (${formatted} FCFA)`
+          : `${budget.lettre}. ${budget.titre}`;
+      }
+      updateBudgetContinueState();
+    }
+
+    // Variable dédiée à l'étape 8 "Quand souhaitez-vous démarrer ?"
+    let delai_demarrage = null;
+    window.delai_demarrage = delai_demarrage;
+
+    function isDelaiStepValid() {
+      return Boolean(delai_demarrage && delai_demarrage.lettre && delai_demarrage.titre);
+    }
+
+    function updateDelaiContinueState() {
+      const continueBtn = document.getElementById('tf-q8-continue-btn');
+      if (!continueBtn) return;
+      continueBtn.disabled = !isDelaiStepValid();
+    }
+
+    function selectDelaiDemarrage(element, lettre, titre) {
+      const group = document.getElementById('tf-q8-options');
+      if (group) {
+        group.querySelectorAll('.tf-choice-card').forEach(card => {
+          card.classList.remove('is-selected');
+          card.setAttribute('aria-checked', 'false');
+        });
+      }
+      element.classList.add('is-selected');
+      element.setAttribute('aria-checked', 'true');
+
+      delai_demarrage = {
+        lettre: lettre,
+        titre: titre
+      };
+      window.delai_demarrage = delai_demarrage;
+      tfSelections['tf-q8'] = `${lettre}. ${titre}`;
+      updateDelaiContinueState();
+    }
+
+    // Variable dédiée à l'étape 9 "Y a-t-il autre chose que vous aimeriez nous dire ?"
+    let message_libre = '';
+    window.message_libre = message_libre;
+
+    function handleMessageLibreInput(textareaEl) {
+      let val = textareaEl.value || '';
+      if (val.length > 1000) {
+        val = val.slice(0, 1000);
+        textareaEl.value = val;
+      }
+      message_libre = val.trim();
+      window.message_libre = message_libre;
+
+      const counterEl = document.getElementById('tf-message-libre-count');
+      if (counterEl) {
+        const len = val.length;
+        counterEl.textContent = `${len.toLocaleString('fr-FR')} / 1 000 caractères`;
+        if (len >= 900) {
+          counterEl.classList.add('is-near-limit');
+        } else {
+          counterEl.classList.remove('is-near-limit');
+        }
+      }
+    }
+
+    // Variables dédiées à l'étape 10 "Vos coordonnées"
+    let nom_complet = '';
+    let whatsapp = '';
+    let email = '';
+    let contact_prefere = 'WhatsApp';
+    let moment_contact = '';
+    window.nom_complet = nom_complet;
+    window.whatsapp = whatsapp;
+    window.email = email;
+    window.contact_prefere = contact_prefere;
+    window.moment_contact = moment_contact;
+
+    let isDigitaliserSubmitting = false;
+    const contactTouched = { name: false, whatsapp: false, email: false };
+
+    function setFieldError(fieldId, errId, msg) {
+      const inp = document.getElementById(fieldId);
+      const err = document.getElementById(errId);
+      if (inp) {
+        if (msg) inp.classList.add('is-invalid');
+        else inp.classList.remove('is-invalid');
+      }
+      if (err) {
+        err.textContent = msg || '';
+        if (msg) err.classList.add('is-visible');
+        else err.classList.remove('is-visible');
+      }
+    }
+
+    function validateContactFields(showErrorsForUntouched = false) {
+      const nameVal = document.getElementById('tf-client-name')?.value.trim() || '';
+      const countryCode = document.getElementById('tf-client-country-code')?.value || '+235';
+      const rawPhone = document.getElementById('tf-client-whatsapp')?.value.trim() || '';
+      const emailVal = document.getElementById('tf-client-email')?.value.trim() || '';
+
+      nom_complet = nameVal;
+      const phoneNoSpaces = rawPhone.replace(/\s+/g, '');
+      whatsapp = phoneNoSpaces ? `${countryCode} ${phoneNoSpaces}` : '';
+      email = emailVal;
+
+      window.nom_complet = nom_complet;
+      window.whatsapp = whatsapp;
+      window.email = email;
+
+      let nameValid = true;
+      let nameErr = '';
+      if (!nameVal) {
+        nameValid = false;
+        nameErr = "Veuillez indiquer votre nom complet.";
+      } else if (nameVal.length < 2) {
+        nameValid = false;
+        nameErr = "Veuillez saisir au moins 2 caractères.";
+      }
+
+      let phoneValid = true;
+      let phoneErr = '';
+      if (!rawPhone) {
+        phoneValid = false;
+        phoneErr = "Veuillez indiquer votre numéro WhatsApp.";
+      } else if (!/^\d+$/.test(phoneNoSpaces)) {
+        phoneValid = false;
+        phoneErr = "Le numéro doit contenir uniquement des chiffres (sans l'indicatif pays).";
+      } else if (phoneNoSpaces.length < 6 || phoneNoSpaces.length > 15) {
+        phoneValid = false;
+        phoneErr = "Veuillez saisir un numéro valide (entre 6 et 15 chiffres).";
+      }
+
+      let emailValid = true;
+      let emailErr = '';
+      if (emailVal && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(emailVal)) {
+        emailValid = false;
+        emailErr = "Veuillez saisir une adresse e-mail valide.";
+      }
+
+      if (showErrorsForUntouched || contactTouched.name) {
+        setFieldError('tf-client-name', 'tf-err-name', nameErr);
+      }
+      if (showErrorsForUntouched || contactTouched.whatsapp) {
+        setFieldError('tf-client-whatsapp', 'tf-err-whatsapp', phoneErr);
+      }
+      if (showErrorsForUntouched || contactTouched.email || emailVal.length > 0) {
+        setFieldError('tf-client-email', 'tf-err-email', emailErr);
+      }
+
+      const isAllValid = nameValid && phoneValid && emailValid;
+      const submitBtn = document.getElementById('tf-q10-submit-btn');
+      if (submitBtn && !isDigitaliserSubmitting) {
+        submitBtn.disabled = !isAllValid;
+      }
+
+      return isAllValid;
+    }
+
+    function handleContactInput(field) {
+      if (field === 'email') {
+        const emailVal = document.getElementById('tf-client-email')?.value.trim() || '';
+        if (!emailVal) {
+          contactTouched.email = false;
+          setFieldError('tf-client-email', 'tf-err-email', '');
+        }
+      }
+      const errBanner = document.getElementById('tf-submit-error');
+      if (errBanner) errBanner.classList.remove('is-visible');
+      validateContactFields(false);
+    }
+
+    function handleContactBlur(field) {
+      contactTouched[field] = true;
+      validateContactFields(false);
+    }
+
+    function selectContactPrefere(element, valeur) {
+      const group = document.getElementById('tf-contact-pref-options');
+      if (group) {
+        group.querySelectorAll('.tf-choice-card').forEach(card => {
+          card.classList.remove('is-selected');
+          card.setAttribute('aria-checked', 'false');
+        });
+      }
+      element.classList.add('is-selected');
+      element.setAttribute('aria-checked', 'true');
+      contact_prefere = valeur;
+      window.contact_prefere = contact_prefere;
+    }
+
+    function selectMomentContact(element, valeur) {
+      const group = document.getElementById('tf-moment-options');
+      const alreadySelected = element.classList.contains('is-selected');
+      if (group) {
+        group.querySelectorAll('.tf-choice-card').forEach(card => {
+          card.classList.remove('is-selected');
+          card.setAttribute('aria-checked', 'false');
+        });
+      }
+      if (alreadySelected) {
+        moment_contact = '';
+      } else {
+        element.classList.add('is-selected');
+        element.setAttribute('aria-checked', 'true');
+        moment_contact = valeur;
+      }
+      window.moment_contact = moment_contact;
+    }
+
     // Typeform Quiz selections pour la digitalisation
     const tfSelections = {
       'tf-q1': '',
@@ -3295,7 +4608,31 @@
         updateDomaineContinueState();
       } else if (num === 2) {
         updateEntrepriseContinueState();
+      } else if (num === 3) {
+        updateRaisonsCardsLimitState();
+        updateRaisonsContinueState();
+      } else if (num === 4) {
+        updatePresenceContinueState();
+      } else if (num === 5) {
+        updateBlocagesEmpathy();
+        updateBlocagesCardsLimitState();
+        updateBlocagesContinueState();
+      } else if (num === 6) {
+        updateAttentesCardsLimitState();
+        updateAttentesContinueState();
+      } else if (num === 7) {
+        updateBudgetContinueState();
+      } else if (num === 8) {
+        updateDelaiContinueState();
+      } else if (num === 10) {
+        validateContactFields(false);
       }
+
+      // Toujours afficher le conteneur du questionnaire et masquer la confirmation si on navigue
+      const tfContainer = document.querySelector('#pane-digitaliser .tf-container');
+      const tfConf = document.getElementById('pane-digitaliser-confirmation');
+      if (tfContainer) tfContainer.style.display = 'block';
+      if (tfConf) tfConf.classList.remove('is-active');
 
       updateTopBackButton('digitaliser');
 
@@ -3326,6 +4663,63 @@
           }
           return;
         }
+      }
+      if (fromScreen === 3) {
+        syncRaisonsToSelections();
+        if (!isRaisonsStepValid()) {
+          const hasAutre = raisons_digitalisation.choix.some(item => item.lettre === 'G');
+          if (hasAutre) {
+            document.getElementById('tf-q3-other-val')?.focus();
+          }
+          return;
+        }
+      }
+      if (fromScreen === 4) {
+        handlePresenceOtherInput();
+        if (!isPresenceStepValid()) {
+          if (presence_en_ligne && presence_en_ligne.lettre === 'F') {
+            document.getElementById('tf-q4-other-val')?.focus();
+          }
+          return;
+        }
+      }
+      if (fromScreen === 5) {
+        syncBlocagesToSelections();
+        if (!isBlocagesStepValid()) {
+          const hasAutre = blocages.choix.some(item => item.lettre === 'G');
+          if (hasAutre) {
+            document.getElementById('tf-q5-other-val')?.focus();
+          }
+          return;
+        }
+      }
+      if (fromScreen === 6) {
+        syncAttentesToSelections();
+        handleResultatSouhaiteInput();
+        if (!isAttentesStepValid()) {
+          const hasAutre = attentes.choix.some(item => item.lettre === 'H');
+          if (hasAutre) {
+            document.getElementById('tf-q6-other-val')?.focus();
+          }
+          return;
+        }
+      }
+      if (fromScreen === 7) {
+        if (!isBudgetStepValid()) {
+          if (budget && budget.lettre === 'F') {
+            document.getElementById('tf-q7-other-val')?.focus();
+          }
+          return;
+        }
+      }
+      if (fromScreen === 8) {
+        if (!isDelaiStepValid()) {
+          return;
+        }
+      }
+      if (fromScreen === 9) {
+        const msgEl = document.getElementById('tf-message-libre');
+        if (msgEl) handleMessageLibreInput(msgEl);
       }
       goToTfScreen(fromScreen + 1);
     }
@@ -3520,6 +4914,8 @@
       document.querySelectorAll('.catalog-step-pane').forEach(p => p.classList.remove('is-active'));
       const conf = document.getElementById('confirmation-pane');
       if (conf) conf.style.display = 'none';
+      const tfConf = document.getElementById('pane-digitaliser-confirmation');
+      if (tfConf) tfConf.classList.remove('is-active');
     }
 
     // Étape 1 : Rendu des 5 domaines d'intervention (sans badge "FAMILLE")
@@ -3856,135 +5252,199 @@
     }
 
     // Soumission du questionnaire : Digitaliser mon entreprise (Typeform)
-    function handleDigitaliserSubmit(e) {
+    async function handleDigitaliserSubmit(e) {
       e.preventDefault();
 
-      const name = document.getElementById('tf-client-name')?.value.trim();
-      const whatsapp = document.getElementById('tf-client-whatsapp')?.value.trim();
-      const email = document.getElementById('tf-client-email')?.value.trim();
-      handleEntrepriseInputs();
-      const freeText = document.getElementById('tf-free-text')?.value.trim();
+      if (isDigitaliserSubmitting) return;
 
-      if (!name || !whatsapp) {
-        alert("Veuillez renseigner votre nom complet et votre numéro WhatsApp.");
+      contactTouched.name = true;
+      contactTouched.whatsapp = true;
+      if ((document.getElementById('tf-client-email')?.value.trim() || '').length > 0) {
+        contactTouched.email = true;
+      }
+
+      if (!validateContactFields(true)) {
         return;
       }
 
-      const getAnswer = (groupKey, otherId) => {
-        const val = tfSelections[groupKey];
-        if (val && val.startsWith('Autre')) {
-          const otherInp = document.getElementById(otherId);
-          const customTxt = otherInp ? otherInp.value.trim() : '';
-          return customTxt ? `Autre (${customTxt})` : 'Autre (non précisé)';
-        }
-        return val || 'Non renseigné';
-      };
+      const submitBtn = document.getElementById('tf-q10-submit-btn');
+      const submitLabel = document.getElementById('tf-q10-submit-label');
+      const submitIcon = document.getElementById('tf-q10-submit-icon');
+      const errBanner = document.getElementById('tf-submit-error');
 
-      const getMultiAnswer = (groupKey, otherId) => {
-        const list = Array.from(tfSelections[groupKey] || []);
-        if (list.length === 0) return 'Non renseigné';
-        const items = list.map(item => {
-          if (item && item.startsWith('Autre')) {
-            const otherInp = document.getElementById(otherId);
-            const customTxt = otherInp ? otherInp.value.trim() : '';
-            return customTxt ? `Autre (${customTxt})` : 'Autre';
+      if (errBanner) errBanner.classList.remove('is-visible');
+
+      // Protection anti-double-clic + indicateur de chargement
+      isDigitaliserSubmitting = true;
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.innerHTML = '<span class="tf-spinner" aria-hidden="true"></span> Envoi en cours...';
+      if (submitIcon) submitIcon.style.display = 'none';
+
+      try {
+        handleEntrepriseInputs();
+        syncRaisonsToSelections();
+        handlePresenceOtherInput();
+        syncBlocagesToSelections();
+        syncAttentesToSelections();
+        handleResultatSouhaiteInput();
+        const msgEl = document.getElementById('tf-message-libre');
+        if (msgEl) handleMessageLibreInput(msgEl);
+
+        const q1 = (domaine_activite && domaine_activite.lettre && domaine_activite.titre)
+          ? (domaine_activite.lettre === 'K' && domaine_activite.precision
+              ? `${domaine_activite.lettre}. ${domaine_activite.titre} — ${domaine_activite.precision}`
+              : `${domaine_activite.lettre}. ${domaine_activite.titre}`)
+          : 'Non renseigné';
+
+        const q3 = (raisons_digitalisation.choix && raisons_digitalisation.choix.length > 0)
+          ? raisons_digitalisation.choix.map(item =>
+              item.lettre === 'G' && raisons_digitalisation.precision_autre
+                ? `${item.lettre}. ${item.titre} — ${raisons_digitalisation.precision_autre}`
+                : `${item.lettre}. ${item.titre}`
+            ).join(', ')
+          : 'Non renseigné';
+
+        const q4 = (presence_en_ligne && presence_en_ligne.lettre && presence_en_ligne.titre)
+          ? (presence_en_ligne.lettre === 'F' && presence_en_ligne.precision
+              ? `${presence_en_ligne.lettre}. ${presence_en_ligne.titre} — ${presence_en_ligne.precision}`
+              : `${presence_en_ligne.lettre}. ${presence_en_ligne.titre}`)
+          : 'Non renseigné';
+
+        const q5 = (blocages.choix && blocages.choix.length > 0)
+          ? blocages.choix.map(item =>
+              item.lettre === 'G' && blocages.precision_autre
+                ? `${item.lettre}. ${item.titre} — ${blocages.precision_autre}`
+                : `${item.lettre}. ${item.titre}`
+            ).join(', ')
+          : 'Non renseigné';
+
+        const q6 = (attentes.choix && attentes.choix.length > 0)
+          ? attentes.choix.map(item =>
+              item.lettre === 'H' && attentes.precision_autre
+                ? `${item.lettre}. ${item.titre} — ${attentes.precision_autre}`
+                : `${item.lettre}. ${item.titre}`
+            ).join(', ')
+          : 'Non renseigné';
+
+        const q7 = (budget && budget.lettre && budget.titre)
+          ? (budget.lettre === 'F' && budget.montant_formate
+              ? `${budget.lettre}. ${budget.titre} — ${budget.montant_formate}`
+              : `${budget.lettre}. ${budget.titre}${['A', 'B', 'C', 'D', 'E'].includes(budget.lettre) ? ' FCFA' : ''}`)
+          : 'Non renseigné';
+
+        const q8 = (delai_demarrage && delai_demarrage.lettre && delai_demarrage.titre)
+          ? `${delai_demarrage.lettre}. ${delai_demarrage.titre}`
+          : 'Non renseigné';
+
+        // Assemblage complet des 19 variables du parcours
+        const demandePayload = {
+          domaine_activite,
+          nom_entreprise,
+          ville_pays,
+          anciennete,
+          taille_equipe,
+          lien_present,
+          raisons_digitalisation,
+          presence_en_ligne,
+          blocages,
+          attentes,
+          resultat_souhaite,
+          budget,
+          delai_demarrage,
+          message_libre,
+          nom_complet,
+          whatsapp,
+          email,
+          contact_prefere,
+          moment_contact
+        };
+        window.derniere_demande_digitalisation = demandePayload;
+
+        // Construction du récapitulatif complet pour l'équipe
+        let msg = `*NOUVELLE DEMANDE : DIGITALISATION D'ENTREPRISE*\n`;
+        msg += `------------------------------------\n`;
+        msg += `👤 *COORDONNÉES :*\n`;
+        msg += `• *Nom complet :* ${nom_complet}\n`;
+        msg += `• *Numéro WhatsApp :* ${whatsapp}\n`;
+        if (email) msg += `• *E-mail :* ${email}\n`;
+        if (contact_prefere) msg += `• *Contact préféré :* ${contact_prefere}\n`;
+        if (moment_contact) msg += `• *Meilleur moment :* ${moment_contact}\n`;
+        msg += `\n`;
+
+        msg += `🏢 *ENTREPRISE & ACTIVITÉ :*\n`;
+        msg += `• *Domaine :* ${q1}\n`;
+        if (nom_entreprise) msg += `• *Nom de l'entreprise :* ${nom_entreprise}\n`;
+        if (ville_pays) msg += `• *Ville et pays :* ${ville_pays}\n`;
+        if (anciennete) msg += `• *Ancienneté :* ${anciennete}\n`;
+        if (taille_equipe) msg += `• *Taille de l'équipe :* ${taille_equipe}\n`;
+        if (lien_present) msg += `• *Site ou page :* ${lien_present}\n`;
+        msg += `\n`;
+
+        msg += `🎯 *OBJECTIFS & BESOINS :*\n`;
+        msg += `• *Pourquoi digitaliser :* ${q3}\n`;
+        msg += `• *Présence en ligne actuelle :* ${q4}\n`;
+        msg += `• *Blocages actuels :* ${q5}\n`;
+        msg += `• *Attentes concrètes :* ${q6}\n`;
+        if (resultat_souhaite) msg += `• *Résultat souhaité dans 3 mois :* ${resultat_souhaite}\n`;
+        msg += `\n`;
+
+        msg += `💰 *BUDGET & DÉMARRAGE :*\n`;
+        msg += `• *Budget envisagé :* ${q7}\n`;
+        msg += `• *Démarrage souhaité :* ${q8}\n`;
+
+        if (message_libre) {
+          msg += `\n✍️ *Message libre :*\n${message_libre}\n`;
+        }
+
+        // Envoi vers le système de réception configuré (endpoint HTTP si défini, sinon système WhatsApp de l'agence)
+        if (MOOUVY_CONFIG.formEndpoint) {
+          const response = await fetch(MOOUVY_CONFIG.formEndpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(demandePayload)
+          });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
           }
-          return item;
-        });
-        return items.join(', ');
-      };
-
-      let q1 = 'Non renseigné';
-      if (domaine_activite && domaine_activite.lettre && domaine_activite.titre) {
-        if (domaine_activite.lettre === 'K') {
-          const otherTxt = (domaine_activite.precision || document.getElementById('tf-q1-other-val')?.value.trim() || '').trim();
-          q1 = otherTxt
-            ? `${domaine_activite.lettre}. ${domaine_activite.titre} — ${otherTxt}`
-            : `${domaine_activite.lettre}. ${domaine_activite.titre}`;
         } else {
-          q1 = `${domaine_activite.lettre}. ${domaine_activite.titre}`;
+          // Petit délai visuel pour l'indicateur de chargement et envoi vers le canal de réception agence
+          await new Promise(resolve => setTimeout(resolve, 450));
+          const summaryWhatsappUrl = `https://wa.me/${MOOUVY_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+          window.open(summaryWhatsappUrl, '_blank');
         }
-      } else {
-        q1 = getAnswer('tf-q1', 'tf-q1-other-val');
+
+        // Affichage de la page de confirmation personnalisée
+        const prenom = nom_complet.trim().split(/\s+/)[0] || nom_complet;
+        const titleEl = document.getElementById('tf-confirmation-title');
+        if (titleEl) {
+          titleEl.textContent = `Merci ${prenom}, votre demande est bien reçue !`;
+        }
+
+        const directMessage = `Bonjour, je viens de remplir votre questionnaire. Je m'appelle ${nom_complet}.`;
+        const directWhatsappUrl = `https://wa.me/${MOOUVY_CONFIG.whatsappNumber}?text=${encodeURIComponent(directMessage)}`;
+        const waBtn = document.getElementById('tf-confirmation-whatsapp-btn');
+        if (waBtn) {
+          waBtn.href = directWhatsappUrl;
+        }
+
+        const tfContainer = document.querySelector('#pane-digitaliser .tf-container');
+        const tfConf = document.getElementById('pane-digitaliser-confirmation');
+        if (tfContainer) tfContainer.style.display = 'none';
+        if (tfConf) tfConf.classList.add('is-active');
+
+        updateTopBackButton('home');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        if (errBanner) errBanner.classList.add('is-visible');
+      } finally {
+        isDigitaliserSubmitting = false;
+        if (submitLabel) submitLabel.textContent = 'Je veux être contacté';
+        if (submitIcon) submitIcon.style.display = '';
+        validateContactFields(false);
       }
-      const q3 = getMultiAnswer('tf-q3', 'tf-q3-other-val');
-      const q4 = getAnswer('tf-q4', 'tf-q4-other-val');
-      const q5 = getMultiAnswer('tf-q5', 'tf-q5-other-val');
-      const q6 = getMultiAnswer('tf-q6', 'tf-q6-other-val');
-      const q7 = getAnswer('tf-q7', 'tf-q7-other-val');
-      const q8 = getAnswer('tf-q8', '');
-
-      let msg = `*NOUVELLE DEMANDE : DIGITALISATION D'ENTREPRISE*
-`;
-      msg += `------------------------------------
-`;
-      msg += `👤 *Nom complet :* ${name}
-`;
-      msg += `📱 *Numéro WhatsApp :* ${whatsapp}
-`;
-      if (email) msg += `📧 *E-mail :* ${email}
-
-`;
-
-      msg += `🏢 *ENTREPRISE & ACTIVITÉ :*
-`;
-      msg += `• *Domaine :* ${q1}
-`;
-      if (nom_entreprise) msg += `• *Nom de l'entreprise :* ${nom_entreprise}
-`;
-      if (ville_pays) msg += `• *Ville et pays :* ${ville_pays}
-`;
-      if (anciennete) msg += `• *Ancienneté :* ${anciennete}
-`;
-      if (taille_equipe) msg += `• *Taille de l'équipe :* ${taille_equipe}
-`;
-      if (lien_present) msg += `• *Site ou page :* ${lien_present}
-`;
-      msg += `
-`;
-
-      msg += `🎯 *OBJECTIFS & BESOINS :*
-`;
-      msg += `• *Pourquoi digitaliser :* ${q3}
-`;
-      msg += `• *Présence en ligne actuelle :* ${q4}
-`;
-      msg += `• *Ce qui bloque le plus :* ${q5}
-`;
-      msg += `• *Attentes concrètes :* ${q6}
-
-`;
-
-      msg += `💰 *BUDGET & DÉMARRAGE :*
-`;
-      msg += `• *Budget envisagé :* ${q7}
-`;
-      msg += `• *Démarrage souhaité :* ${q8}
-
-`;
-
-      if (freeText) {
-        msg += `✍️ *Autre chose à nous dire :*
-${freeText}
-
-`;
-      }
-
-      const encodedMsg = encodeURIComponent(msg);
-      const whatsappUrl = `https://wa.me/2250777957337?text=${encodedMsg}`;
-
-      const finalBtn = document.getElementById('final-whatsapp-button');
-      if (finalBtn) {
-        finalBtn.href = whatsappUrl;
-      }
-
-      window.open(whatsappUrl, '_blank');
-
-      hideAllPanes();
-      const confPane = document.getElementById('confirmation-pane');
-      if (confPane) confPane.style.display = 'block';
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // Soumission du questionnaire : Lancer un projet
