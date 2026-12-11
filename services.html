@@ -979,7 +979,7 @@
 
     /* Styles Typeform pour le questionnaire Digitalisation (10 écrans) */
     .tf-container {
-      max-width: 660px;
+      max-width: 780px;
       margin: 0 auto;
       background: #FFFFFF;
       border: 1px solid var(--color-border);
@@ -1075,6 +1075,92 @@
       flex-direction: column;
       gap: 10px;
       width: 100%;
+    }
+
+    /* Grille responsive 1 colonne (mobile) / 2 colonnes (ordinateur) pour les cartes détaillées */
+    .tf-options-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      width: 100%;
+    }
+
+    @media (min-width: 680px) {
+      .tf-options-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tf-options-grid-2 .tf-choice-card.is-full-span {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .tf-choice-card.tf-choice-card-rich {
+      align-items: flex-start;
+      padding: 15px 16px;
+      height: 100%;
+    }
+
+    .tf-choice-card.tf-choice-card-rich:hover {
+      transform: translateY(-2px);
+    }
+
+    .tf-choice-card.tf-choice-card-rich.is-selected {
+      border-color: var(--color-primary);
+      background: linear-gradient(135deg, #ECFEFF 0%, #FFFFFF 100%);
+      box-shadow: 0 6px 18px rgba(56, 216, 216, 0.24), inset 0 0 0 1px var(--color-primary);
+    }
+
+    .tf-choice-content {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .tf-choice-title {
+      font-size: 0.925rem;
+      font-weight: 500;
+      color: var(--color-night-blue);
+      line-height: 1.35;
+    }
+
+    .tf-choice-card.is-selected .tf-choice-title {
+      font-weight: 600;
+      color: #0F172A;
+    }
+
+    .tf-choice-examples {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: #64748B;
+      line-height: 1.4;
+    }
+
+    .tf-choice-card.tf-choice-card-rich .tf-key-badge {
+      margin-top: 1px;
+    }
+
+    .tf-choice-card.tf-choice-card-rich .tf-check-circle {
+      margin-top: 2px;
+    }
+
+    .tf-other-field-box {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1px solid rgba(56, 216, 216, 0.45);
+    }
+
+    .tf-other-field-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-night-blue);
+      margin-bottom: 8px;
     }
 
     .tf-choice-card {
@@ -1221,6 +1307,21 @@
       background-color: #2CD0D0;
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(56, 216, 216, 0.35);
+    }
+
+    .btn-submit-slim:disabled {
+      background-color: #E2E8F0;
+      color: #94A3B8;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .btn-submit-slim:disabled:hover {
+      background-color: #E2E8F0;
+      color: #94A3B8;
+      transform: none;
+      box-shadow: none;
     }
 
     .btn-subtle-slim {
@@ -1593,78 +1694,121 @@
             <!-- ======================================================= -->
             <div class="tf-screen is-active" id="tf-screen-1">
               <div class="tf-screen-header">
-                <span class="tf-screen-num">1 →</span>
                 <h2 class="tf-question-title">Quel est votre domaine d'activité ?</h2>
               </div>
-              <p class="tf-question-subtitle">Sélectionnez une seule option qui correspond à votre secteur.</p>
-              
-              <div class="tf-options-list">
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q1', 'Restaurant')">
+              <p class="tf-question-subtitle">Choisissez celui qui vous ressemble le plus.</p>
+
+              <div class="tf-options-grid-2" id="tf-q1-options" role="radiogroup" aria-label="Quel est votre domaine d'activité ?">
+                <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectDomaineActivite(this, 'A', 'Restaurant, café ou bar')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDomaineActivite(this, 'A', 'Restaurant, café ou bar');}">
                   <span class="tf-key-badge">A</span>
-                  <span class="tf-choice-text">Restaurant</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Restaurant, café ou bar</span>
+                    <span class="tf-choice-examples">restaurant, maquis, café, bar, traiteur</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q1', 'Hôtel')">
+
+                <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectDomaineActivite(this, 'B', 'Hôtel, tourisme, loisirs ou événementiel')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDomaineActivite(this, 'B', 'Hôtel, tourisme, loisirs ou événementiel');}">
                   <span class="tf-key-badge">B</span>
-                  <span class="tf-choice-text">Hôtel</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Hôtel, tourisme, loisirs ou événementiel</span>
+                    <span class="tf-choice-examples">hôtel, auberge, agence de voyage, salle de fêtes, organisation d'événements</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q1', 'Loisirs')">
+
+                <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectDomaineActivite(this, 'C', 'Commerce ou boutique')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDomaineActivite(this, 'C', 'Commerce ou boutique');}">
                   <span class="tf-key-badge">C</span>
-                  <span class="tf-choice-text">Loisirs</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Commerce ou boutique</span>
+                    <span class="tf-choice-examples">boutique, supermarché, vente en gros, vente en ligne</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q1', 'Commerce')">
+
+                <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectDomaineActivite(this, 'D', 'Santé, beauté ou bien-être')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDomaineActivite(this, 'D', 'Santé, beauté ou bien-être');}">
                   <span class="tf-key-badge">D</span>
-                  <span class="tf-choice-text">Commerce</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Santé, beauté ou bien-être</span>
+                    <span class="tf-choice-examples">clinique, pharmacie, salon de coiffure, spa, salle de sport</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q1', 'Boutique')">
+
+                <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectDomaineActivite(this, 'E', 'Cabinet ou service professionnel')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDomaineActivite(this, 'E', 'Cabinet ou service professionnel');}">
                   <span class="tf-key-badge">E</span>
-                  <span class="tf-choice-text">Boutique</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Cabinet ou service professionnel</span>
+                    <span class="tf-choice-examples">avocat, comptable, consultant, architecte, médecin</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q1', 'Services (cabinet, agence, consultant)')">
+
+                <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectDomaineActivite(this, 'F', 'École ou centre de formation')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDomaineActivite(this, 'F', 'École ou centre de formation');}">
                   <span class="tf-key-badge">F</span>
-                  <span class="tf-choice-text">Services (cabinet, agence, consultant)</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">École ou centre de formation</span>
+                    <span class="tf-choice-examples">école, université, centre de formation, coaching</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q1', 'École ou centre de formation')">
+
+                <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectDomaineActivite(this, 'G', 'Production, industrie ou agriculture')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDomaineActivite(this, 'G', 'Production, industrie ou agriculture');}">
                   <span class="tf-key-badge">G</span>
-                  <span class="tf-choice-text">École ou centre de formation</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Production, industrie ou agriculture</span>
+                    <span class="tf-choice-examples">usine, atelier, élevage, exploitation agricole</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q1', 'Production, industrie, agriculture')">
+
+                <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectDomaineActivite(this, 'H', 'Immobilier, transport ou logistique')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDomaineActivite(this, 'H', 'Immobilier, transport ou logistique');}">
                   <span class="tf-key-badge">H</span>
-                  <span class="tf-choice-text">Production, industrie, agriculture</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Immobilier, transport ou logistique</span>
+                    <span class="tf-choice-examples">agence immobilière, transport, livraison, location de véhicules</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q1', 'Association ou ONG')">
+
+                <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectDomaineActivite(this, 'I', 'Association, ONG ou institution')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDomaineActivite(this, 'I', 'Association, ONG ou institution');}">
                   <span class="tf-key-badge">I</span>
-                  <span class="tf-choice-text">Association ou ONG</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Association, ONG ou institution</span>
+                    <span class="tf-choice-examples">association, ONG, mairie, délégation, administration</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q1', 'Indépendant / freelance')">
+
+                <div class="tf-choice-card tf-choice-card-rich" role="radio" aria-checked="false" tabindex="0" onclick="selectDomaineActivite(this, 'J', 'Indépendant, freelance ou créateur')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDomaineActivite(this, 'J', 'Indépendant, freelance ou créateur');}">
                   <span class="tf-key-badge">J</span>
-                  <span class="tf-choice-text">Indépendant / freelance</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Indépendant, freelance ou créateur</span>
+                    <span class="tf-choice-examples">artisan, couturier, créateur de contenu, prestataire seul</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div class="tf-choice-card" onclick="selectTfRadio(this, 'tf-q1', 'Autre')">
+
+                <div class="tf-choice-card tf-choice-card-rich is-full-span" role="radio" aria-checked="false" tabindex="0" onclick="selectDomaineActivite(this, 'K', 'Autre')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDomaineActivite(this, 'K', 'Autre');}">
                   <span class="tf-key-badge">K</span>
-                  <span class="tf-choice-text">Autre</span>
+                  <div class="tf-choice-content">
+                    <span class="tf-choice-title">Autre</span>
+                    <span class="tf-choice-examples">Mon domaine n'est pas dans la liste</span>
+                  </div>
                   <div class="tf-check-circle" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
               </div>
 
-              <div class="tf-other-field" id="tf-q1-other-wrap" style="display: none;">
-                <input type="text" id="tf-q1-other-val" class="form-input tf-input-other" placeholder="Précisez votre domaine d'activité...">
+              <div class="tf-other-field tf-other-field-box" id="tf-q1-other-wrap" style="display: none;">
+                <label class="tf-other-field-label" for="tf-q1-other-val">Précisez votre domaine d'activité en quelques mots <span class="required">*</span></label>
+                <input type="text" id="tf-q1-other-val" class="form-input tf-input-other" placeholder="Précisez votre domaine d'activité en quelques mots" oninput="handleDomaineOtherInput()">
               </div>
 
               <div class="tf-actions-bar">
                 <button type="button" class="btn-subtle-slim" onclick="selectIntention('home')">
-                  ← Revenir au choix
+                  ← Retour
                 </button>
-                <button type="button" class="btn-submit-slim" onclick="nextTfScreen(1)">
+                <button type="button" class="btn-submit-slim" id="tf-q1-continue-btn" onclick="nextTfScreen(1)" disabled>
                   <span>Continuer</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </button>
@@ -2892,6 +3036,10 @@
       isDirectOther: false
     };
 
+    // Variable dédiée au domaine d'activité (lettre, titre et précision éventuelle si "Autre")
+    let domaine_activite = null;
+    window.domaine_activite = domaine_activite;
+
     // Typeform Quiz selections pour la digitalisation
     const tfSelections = {
       'tf-q1': '',
@@ -2902,6 +3050,77 @@
       'tf-q7': '',
       'tf-q8': ''
     };
+
+    function isDomaineActiviteValid() {
+      if (!domaine_activite || !domaine_activite.lettre || !domaine_activite.titre) {
+        return false;
+      }
+      if (domaine_activite.lettre === 'K') {
+        const otherInput = document.getElementById('tf-q1-other-val');
+        const txt = otherInput ? otherInput.value.trim() : '';
+        return txt.length > 0;
+      }
+      return true;
+    }
+
+    function updateDomaineContinueState() {
+      const continueBtn = document.getElementById('tf-q1-continue-btn');
+      if (!continueBtn) return;
+      continueBtn.disabled = !isDomaineActiviteValid();
+    }
+
+    function selectDomaineActivite(element, lettre, titre) {
+      const optionsGroup = document.getElementById('tf-q1-options');
+      if (optionsGroup) {
+        optionsGroup.querySelectorAll('.tf-choice-card').forEach(card => {
+          card.classList.remove('is-selected');
+          card.setAttribute('aria-checked', 'false');
+        });
+      }
+      element.classList.add('is-selected');
+      element.setAttribute('aria-checked', 'true');
+
+      const otherWrap = document.getElementById('tf-q1-other-wrap');
+      const otherInput = document.getElementById('tf-q1-other-val');
+      const isAutre = (lettre === 'K');
+
+      if (otherWrap && otherInput) {
+        if (isAutre) {
+          otherWrap.style.display = 'block';
+          otherInput.required = true;
+          setTimeout(() => otherInput.focus(), 40);
+        } else {
+          otherWrap.style.display = 'none';
+          otherInput.required = false;
+        }
+      }
+
+      const precision = isAutre && otherInput ? otherInput.value.trim() : '';
+      domaine_activite = {
+        lettre: lettre,
+        titre: titre,
+        precision: precision
+      };
+      window.domaine_activite = domaine_activite;
+      tfSelections['tf-q1'] = isAutre
+        ? (precision ? `${lettre}. ${titre} (${precision})` : `${lettre}. ${titre}`)
+        : `${lettre}. ${titre}`;
+
+      updateDomaineContinueState();
+    }
+
+    function handleDomaineOtherInput() {
+      if (domaine_activite && domaine_activite.lettre === 'K') {
+        const otherInput = document.getElementById('tf-q1-other-val');
+        const precision = otherInput ? otherInput.value.trim() : '';
+        domaine_activite.precision = precision;
+        window.domaine_activite = domaine_activite;
+        tfSelections['tf-q1'] = precision
+          ? `${domaine_activite.lettre}. ${domaine_activite.titre} (${precision})`
+          : `${domaine_activite.lettre}. ${domaine_activite.titre}`;
+      }
+      updateDomaineContinueState();
+    }
 
     // Quiz selections pour Lancer un projet
     const quizSelections = {
@@ -2929,6 +3148,10 @@
         setTimeout(() => target.classList.add('is-active'), 10);
       }
 
+      if (num === 1) {
+        updateDomaineContinueState();
+      }
+
       updateTopBackButton('digitaliser');
 
       const pane = document.getElementById('pane-digitaliser');
@@ -2940,6 +3163,14 @@
     }
 
     function nextTfScreen(fromScreen) {
+      if (fromScreen === 1) {
+        if (!isDomaineActiviteValid()) {
+          if (domaine_activite && domaine_activite.lettre === 'K') {
+            document.getElementById('tf-q1-other-val')?.focus();
+          }
+          return;
+        }
+      }
       if (fromScreen === 2) {
         const bizName = document.getElementById('tf-business-name')?.value.trim();
         if (!bizName) {
@@ -3048,7 +3279,9 @@
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' && currentView === 'digitaliser') {
           const isTextarea = e.target && e.target.tagName && e.target.tagName.toLowerCase() === 'textarea';
-          if (!isTextarea) {
+          const isChoiceCard = e.target && e.target.closest && e.target.closest('.tf-choice-card');
+          const isButton = e.target && e.target.closest && e.target.closest('button');
+          if (!isTextarea && !isChoiceCard && !isButton) {
             e.preventDefault();
             if (currentTfScreen < totalTfScreens) {
               nextTfScreen(currentTfScreen);
@@ -3072,9 +3305,9 @@
         backText.textContent = "Retour au site";
       } else if (view === 'digitaliser') {
         if (currentTfScreen === 1) {
-          backText.textContent = "Changer d'objectif";
+          backText.textContent = "Retour";
         } else {
-          backText.textContent = `Question ${currentTfScreen - 1} / 10`;
+          backText.textContent = "Question précédente";
         }
       } else if (view === 'service-1' || view === 'lancer') {
         backText.textContent = "Changer d'objectif";
@@ -3514,7 +3747,19 @@
         return items.join(', ');
       };
 
-      const q1 = getAnswer('tf-q1', 'tf-q1-other-val');
+      let q1 = 'Non renseigné';
+      if (domaine_activite && domaine_activite.lettre && domaine_activite.titre) {
+        if (domaine_activite.lettre === 'K') {
+          const otherTxt = (domaine_activite.precision || document.getElementById('tf-q1-other-val')?.value.trim() || '').trim();
+          q1 = otherTxt
+            ? `${domaine_activite.lettre}. ${domaine_activite.titre} — ${otherTxt}`
+            : `${domaine_activite.lettre}. ${domaine_activite.titre}`;
+        } else {
+          q1 = `${domaine_activite.lettre}. ${domaine_activite.titre}`;
+        }
+      } else {
+        q1 = getAnswer('tf-q1', 'tf-q1-other-val');
+      }
       const q3 = getMultiAnswer('tf-q3', 'tf-q3-other-val');
       const q4 = getAnswer('tf-q4', 'tf-q4-other-val');
       const q5 = getMultiAnswer('tf-q5', 'tf-q5-other-val');
